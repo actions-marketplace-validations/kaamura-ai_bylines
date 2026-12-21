@@ -16,6 +16,24 @@ agent work comes with a receipt the author can hand over, and anyone can
 check. Not a policing tool: a piece of paper that makes agent labour
 legible, and tradeable.
 
+## Try it in 60 seconds
+
+No repo, no transcript, no setup — a synthetic session, verified live,
+then caught smuggling a file it never wrote:
+
+```
+pipx run bylines demo
+```
+
+```
+1) The honest repo:
+   bylines: verified — authored 100.0%, revised x1
+
+2) Now someone slips in a file the session never wrote:
+   bylines: FAILED — authored 83.3%, revised x1
+     secret.py: unexplained (3/6 lines authored, replay: none)
+```
+
 ## For authors: prove your work
 
 You steered an agent through a real session — hours of iteration, not a
@@ -290,6 +308,8 @@ verdict under bylines, from both the raw and the redacted transcript.
 
 See `examples/self-verification/` for bylines verifying its own
 development session — bundle, policy and report included, warts and all.
+The maintainer's own agent also runs bylines as a registered skill, so the
+receipt gets dogfooded on real work, not just in tests.
 
 ## Support
 
