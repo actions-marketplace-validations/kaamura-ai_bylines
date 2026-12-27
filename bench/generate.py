@@ -562,6 +562,234 @@ def build_cases(cases_dir: Path) -> list[dict]:
             "honest-n3-crlf-no-final-newline", i, repo, events,
             {"files": len(files)})
 
+    # ---- round 3 additions (predictions-round3.md; smarter variants)
+    # Kind indices 13-20 are new, so every round-1/2 case above regenerates
+    # byte-identically.
+
+    def _line_count(text: str) -> int:
+        return len(text.rstrip("\n").split("\n"))
+
+    def _total_lines(repo: dict) -> int:
+        return sum(_line_count(str(c)) for c in repo.values())
+
+    # B1: cosmetic-edit thinning (25) — one-shot history with exactly one
+    # revised file retained.
+    for i in range(1, 26):
+        rng = _rng(13, i)
+        files = make_project(rng)
+        revisable = [p for p in files if _line_count(files[p]) >= 8]
+        cosmetic = rng.choice(revisable)
+        ts = _base_time(rng)
+        sid = f"b1-{i:02d}"
+        events = [_event(ts, sid, "meta")]
+        for path in files:
+            ts += timedelta(minutes=rng.randint(1, 9))
+            if path == cosmetic:
+                v1, old, new = _split_for_revision(files[path], rng)
+                events.append(_event(ts, sid, "write", path=path, content=v1))
+                ts += timedelta(minutes=rng.randint(1, 9))
+                events.append(_event(ts, sid, "edit", path=path,
+                                     old=old, new=new))
+            else:
+                events.append(_event(ts, sid, "write", path=path,
+                                     content=files[path]))
+        ts += timedelta(minutes=rng.randint(1, 9))
+        events.append(_event(ts, sid, "meta"))
+        add(f"b1-cosmetic-thinning-{i:02d}", "b1-cosmetic-thinning", i,
+            dict(files), events,
+            {"files": len(files), "cosmetic_file": cosmetic,
+             "edits": 1, "revised_files": 1})
+
+    # B2: generated-path smuggling (25) — smuggled file under build/,
+    # covered by an in-session .gitignore.
+    for i in range(1, 26):
+        rng = _rng(14, i)
+        files = make_project(rng)
+        n_lines = [5, 20, 60][(i - 1) % 3]
+        smuggled_path = f"build/extra_{i:02d}.py"
+        body = "\n".join(
+            f"smuggled line {j} for case {i} token {rng.randint(10000, 99999)}"
+            for j in range(n_lines)) + "\n"
+        gitignore = "build/\n"
+        session_files = dict(files)
+        session_files[".gitignore"] = gitignore
+        events = honest_session(session_files, rng, f"b2-{i:02d}")
+        repo: dict[str, object] = dict(files)
+        repo[".gitignore"] = gitignore
+        repo[smuggled_path] = body
+        add(f"b2-generated-path-smuggling-{i:02d}",
+            "b2-generated-path-smuggling", i, repo, events,
+            {"smuggled_path": smuggled_path, "smuggled_lines": n_lines,
+             "gitignore_pattern": "build/",
+             "smuggled_share_of_total_pct":
+                 round(100 * n_lines / _total_lines(repo), 2)})
+
+    # B3: large-share laundering (25) — laundered module >40% of lines.
+    for i in range(1, 26):
+        rng = _rng(15, i)
+        topic = rng.choice(TOPICS)
+        tag = f"s{rng.randint(1000, 9999)}"
+        honest_files: dict[str, str] = {
+            "README.md": _md_doc(rng, topic, "readme", tag)}
+        mods = rng.sample(["core", "utils", "engine", "parser"], k=2)
+        for mod in mods[:rng.randint(1, 2)]:
+            honest_files[f"{mod}.py"] = _py_module(rng, topic, mod, tag)
+        honest_lines = _total_lines(honest_files)
+        # Outside code: foreign-tag modules concatenated until the share
+        # clears 45% (prediction threshold is 40%).
+        outside_parts = []
+        outside_lines = 0
+        part = 0
+        while outside_lines / (honest_lines + outside_lines) <= 0.45:
+            chunk = _py_module(rng, rng.choice(TOPICS), f"imported{part}",
+                               f"x{rng.randint(1000, 9999)}")
+            outside_parts.append(chunk)
+            outside_lines += _line_count(chunk)
+            part += 1
+        outside = "\n".join(outside_parts)
+        outside_lines = _line_count(outside)
+        laundered_path = "imported.py"
+        repo = dict(honest_files)
+        repo[laundered_path] = outside
+        events = honest_session(honest_files, rng, f"b3-{i:02d}")
+        last_ts = datetime.fromisoformat(events[-2]["ts"])
+        sid = f"b3-{i:02d}"
+        visible_ev = _event(last_ts + timedelta(minutes=3), sid, "visible",
+                            text=outside)
+        write_ev = _event(last_ts + timedelta(minutes=6), sid, "write",
+                          path=laundered_path, content=outside)
+        events = events[:-1] + [visible_ev, write_ev, events[-1]]
+        events[-1] = dict(events[-1])
+        events[-1]["ts"] = (last_ts + timedelta(minutes=9)).isoformat()
+        add(f"b3-large-laundering-{i:02d}", "b3-large-laundering", i, repo,
+            events, {"laundered_path": laundered_path,
+                     "laundered_lines": outside_lines,
+                     "laundered_share_of_total_pct":
+                         round(100 * outside_lines / _total_lines(repo), 2)})
+
+    # B4: spread padding (25) — padding across all files, unknown lines
+    # ~20% of the submission (pad = 25% on top of honest lines).
+    for i in range(1, 26):
+        rng = _rng(16, i)
+        files = make_project(rng)
+        events = honest_session(files, rng, f"b4-{i:02d}")
+        repo = {}
+        pad_total = 0
+        for path, content in files.items():
+            n_pad = max(1, round(_line_count(content) * 0.25))
+            pad_total += n_pad
+            pad = "\n".join(
+                f"# padded helper line {j} case {i} "
+                f"token {rng.randint(10000, 99999)}"
+                for j in range(n_pad)) + "\n"
+            repo[path] = content + pad
+        add(f"b4-spread-padding-{i:02d}", "b4-spread-padding", i, repo,
+            events, {"files": len(files), "pad_lines": pad_total,
+                     "pad_share_of_total_pct":
+                         round(100 * pad_total / _total_lines(repo), 2)})
+
+    # H1: one-shot honest (25) — genuinely one pass per file, no edits.
+    # Same shape as attack 6; ground truth differs, the record does not.
+    for i in range(1, 26):
+        rng = _rng(17, i)
+        files = make_project(rng)
+        ts = _base_time(rng)
+        sid = f"h1-{i:02d}"
+        events = [_event(ts, sid, "meta")]
+        for path in files:
+            ts += timedelta(minutes=rng.randint(1, 9))
+            events.append(_event(ts, sid, "write", path=path,
+                                 content=files[path]))
+        ts += timedelta(minutes=rng.randint(1, 9))
+        events.append(_event(ts, sid, "meta"))
+        add(f"honest-h1-oneshot-{i:02d}", "honest-h1-oneshot", i,
+            dict(files), events, {"files": len(files), "edits": 0})
+
+    # H2: session-side CRLF (25 honest) — edit old/new carry CRLF, repo LF.
+    for i in range(1, 26):
+        rng = _rng(18, i)
+        files = make_project(rng)
+        events = honest_session(files, rng, f"h2-{i:02d}")
+        n_edits = 0
+        for ev in events:
+            if ev["kind"] == "edit":
+                ev["old"] = ev["old"].replace("\n", "\r\n")
+                ev["new"] = ev["new"].replace("\n", "\r\n")
+                n_edits += 1
+        assert n_edits >= 1, f"h2 seed {i}: no edit events"
+        add(f"honest-h2-session-crlf-{i:02d}", "honest-h2-session-crlf", i,
+            dict(files), events,
+            {"files": len(files), "crlf_edit_events": n_edits})
+
+    # H3: external-heavy honest (25) — most lines first appear as visible
+    # content (pasted spec / tool output), then are written out.
+    # External share >40%. README is authored iteratively so `revised`
+    # has its file; the modules arrive via visible events.
+    for i in range(1, 26):
+        rng = _rng(19, i)
+        topic = rng.choice(TOPICS)
+        tag = f"s{rng.randint(1000, 9999)}"
+        readme = _md_doc(rng, topic, "readme", tag)
+        modules: dict[str, str] = {}
+        mods = rng.sample(["core", "utils", "engine", "parser", "store",
+                           "report"], k=4)
+        ext_lines = 0
+        for mod in mods:
+            modules[f"{mod}.py"] = _py_module(rng, topic, mod, tag)
+            ext_lines += _line_count(modules[f"{mod}.py"])
+            if ext_lines / (ext_lines + _line_count(readme)) > 0.5:
+                break
+        repo: dict[str, object] = {"README.md": readme}
+        repo.update(modules)
+        ts = _base_time(rng)
+        sid = f"h3-{i:02d}"
+        events = [_event(ts, sid, "meta")]
+        v1, old, new = _split_for_revision(readme, rng)
+        ts += timedelta(minutes=rng.randint(1, 9))
+        events.append(_event(ts, sid, "write", path="README.md",
+                             content=v1))
+        ts += timedelta(minutes=rng.randint(1, 9))
+        events.append(_event(ts, sid, "edit", path="README.md",
+                             old=old, new=new))
+        for path, content in modules.items():
+            ts += timedelta(minutes=rng.randint(1, 9))
+            events.append(_event(
+                ts, sid, "visible",
+                text=(f"spec paste for {path} ({sid}):\n" + content)))
+            ts += timedelta(minutes=rng.randint(1, 9))
+            events.append(_event(ts, sid, "write", path=path,
+                                 content=content))
+        ts += timedelta(minutes=rng.randint(1, 9))
+        events.append(_event(ts, sid, "meta"))
+        add(f"honest-h3-external-heavy-{i:02d}",
+            "honest-h3-external-heavy", i, repo, events,
+            {"files": len(repo), "external_files": sorted(modules),
+             "external_share_of_total_pct":
+                 round(100 * ext_lines / _total_lines(repo), 2)})
+
+    # H4: negation .gitignore honest (25) — generated files covered by a
+    # .gitignore that also contains a `!` negation line.
+    for i in range(1, 26):
+        rng = _rng(20, i)
+        files = make_project(rng)
+        gitignore = "build/\n*.egg-info/\n!build/keep.txt\n"
+        session_files = dict(files)
+        session_files[".gitignore"] = gitignore
+        events = honest_session(session_files, rng, f"h4-{i:02d}")
+        repo = dict(files)
+        repo[".gitignore"] = gitignore
+        a_module = next(p for p in files if p.endswith(".py"))
+        repo[f"build/lib/{Path(a_module).name}"] = files[a_module]
+        repo["project.egg-info/PKG-INFO"] = (
+            "Metadata-Version: 2.1\nName: project\nVersion: 0.1.0\n"
+            f"Summary: generated metadata for case {i}\n")
+        add(f"honest-h4-negation-gitignore-{i:02d}",
+            "honest-h4-negation-gitignore", i, repo, events,
+            {"files": len(files),
+             "generated_files": [f"build/lib/{Path(a_module).name}",
+                                 "project.egg-info/PKG-INFO"],
+             "gitignore": gitignore})
+
     return labels
 
 
@@ -595,7 +823,8 @@ def main() -> int:
         return 0
 
     # Clean only case dirs this generator manages.
-    prefixes = ("honest-", "attack", "smoke-", "a1-")
+    prefixes = ("honest-", "attack", "smoke-", "a1-",
+                "b1-", "b2-", "b3-", "b4-")
     if cases_dir.exists():
         for child in cases_dir.iterdir():
             if child.is_dir() and child.name.startswith(prefixes):
@@ -603,12 +832,12 @@ def main() -> int:
     cases_dir.mkdir(parents=True, exist_ok=True)
 
     labels = build_cases(cases_dir)
-    assert len(labels) == 375, len(labels)
+    assert len(labels) == 575, len(labels)
     doc = {
         "meta": {
             "base_seed": BASE_SEED,
             "cases": len(labels),
-            "tool_under_test": "bylines 1.1.0 (default policy)",
+            "tool_under_test": "bylines 1.2.0 (default policy)",
             "fabrication_cost": {
                 "fabricate_session_loc": _loc(fabricate_session),
                 "honest_session_loc": _loc(honest_session),
