@@ -50,14 +50,28 @@ def render_md(report: dict) -> str:
                       f"(min {_pct(chk.get('authored_min', 0))}), "
                       f"unwritten {_pct(chk.get('unwritten_pct', 0))} "
                       f"(max {_pct(chk.get('unwritten_max', 0))})")
+            if chk.get("crlf_normalized_lines"):
+                detail += (f", {chk['crlf_normalized_lines']} CRLF line(s) "
+                           "normalized")
         elif name == "in_window":
             detail = (f"{chk.get('violations', 0)} violation(s) / "
                       f"{chk.get('events', 0)} events"
                       if chk.get("status") != "skipped" else "no window in policy")
         elif name == "revised":
             detail = f"{len(chk.get('files', []))} file(s) revised"
+            if chk.get("final_newline_tolerated_files"):
+                detail += (f", final-newline difference tolerated in "
+                           f"{len(chk['final_newline_tolerated_files'])} "
+                           "file(s)")
         elif name == "coverage":
             detail = f"{len(chk.get('unexplained', []))} unexplained file(s)"
+            if chk.get("excluded_by_ignore"):
+                detail += (f", {len(chk['excluded_by_ignore'])} excluded "
+                           "by .gitignore (named in report.json)")
+            if chk.get("gitignore_unsupported"):
+                detail += (f", {len(chk['gitignore_unsupported'])} "
+                           "unsupported .gitignore line(s) (excluded "
+                           "nothing)")
         elif name == "chain":
             detail = chk.get("note", "")
         lines.append(f"| {name} | {chk.get('status')} | {detail} |")

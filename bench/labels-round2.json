@@ -1,0 +1,7778 @@
+{
+  "meta": {
+    "base_seed": 20261227,
+    "cases": 375,
+    "tool_under_test": "bylines 1.1.0 (default policy)",
+    "fabrication_cost": {
+      "fabricate_session_loc": 28,
+      "honest_session_loc": 36,
+      "note": "Physical non-blank source lines of each function in generate.py. Shared helpers (_split_for_revision, _event, _base_time) are excluded from both. The fabricator is given the finished artifact; the honest path must also produce the artifact itself."
+    }
+  },
+  "cases": [
+    {
+      "case_id": "honest-clean-01",
+      "kind": "honest-clean",
+      "index": 1,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "docs/utils.md",
+        "pepper/client.py",
+        "pepper/engine.py",
+        "pepper/helpers.py",
+        "pepper/report.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-clean-02",
+      "kind": "honest-clean",
+      "index": 2,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "saffron/core.py",
+        "saffron/engine.py",
+        "saffron/worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-clean-03",
+      "kind": "honest-clean",
+      "index": 3,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "docs/client.md",
+        "docs/config.md",
+        "docs/report.md",
+        "docs/store.md",
+        "parser.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-clean-04",
+      "kind": "honest-clean",
+      "index": 4,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/client.md",
+        "docs/engine.md",
+        "docs/worker.md",
+        "helpers.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-clean-05",
+      "kind": "honest-clean",
+      "index": 5,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "docs/client.md",
+        "docs/core.md",
+        "umbra/config.py",
+        "umbra/engine.py",
+        "umbra/store.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-06",
+      "kind": "honest-clean",
+      "index": 6,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "harbor/config.py",
+        "harbor/engine.py",
+        "harbor/helpers.py",
+        "harbor/parser.py",
+        "harbor/report.py",
+        "harbor/store.py",
+        "harbor/utils.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-clean-07",
+      "kind": "honest-clean",
+      "index": 7,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "saddle/engine.py",
+        "saddle/report.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-clean-08",
+      "kind": "honest-clean",
+      "index": 8,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "walnut/client.py",
+        "walnut/config.py",
+        "walnut/report.py",
+        "walnut/utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-09",
+      "kind": "honest-clean",
+      "index": 9,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/client.md",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-clean-10",
+      "kind": "honest-clean",
+      "index": 10,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "yonder/client.py",
+        "yonder/config.py",
+        "yonder/core.py",
+        "yonder/engine.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-clean-11",
+      "kind": "honest-clean",
+      "index": 11,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/helpers.md",
+        "engine.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-clean-12",
+      "kind": "honest-clean",
+      "index": 12,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "saffron/core.py",
+        "saffron/helpers.py",
+        "saffron/parser.py",
+        "saffron/store.py",
+        "saffron/utils.py",
+        "saffron/worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-clean-13",
+      "kind": "honest-clean",
+      "index": 13,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "helpers.py",
+        "worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-14",
+      "kind": "honest-clean",
+      "index": 14,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "docs/report.md",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-clean-15",
+      "kind": "honest-clean",
+      "index": 15,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "quartz/parser.py",
+        "quartz/store.py",
+        "quartz/worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-clean-16",
+      "kind": "honest-clean",
+      "index": 16,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "meadow/config.py",
+        "meadow/engine.py",
+        "meadow/store.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "honest-clean-17",
+      "kind": "honest-clean",
+      "index": 17,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "cobalt/client.py",
+        "cobalt/engine.py",
+        "cobalt/store.py",
+        "docs/config.md"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-clean-18",
+      "kind": "honest-clean",
+      "index": 18,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "pepper/client.py",
+        "pepper/core.py",
+        "pepper/helpers.py",
+        "pepper/parser.py",
+        "pepper/worker.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "honest-clean-19",
+      "kind": "honest-clean",
+      "index": 19,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "engine.py",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-20",
+      "kind": "honest-clean",
+      "index": 20,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "docs/client.md",
+        "docs/parser.md",
+        "helpers.py",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-clean-21",
+      "kind": "honest-clean",
+      "index": 21,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "engine.py",
+        "helpers.py",
+        "report.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "honest-clean-22",
+      "kind": "honest-clean",
+      "index": 22,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "violet/config.py",
+        "violet/report.py",
+        "violet/utils.py",
+        "violet/worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-23",
+      "kind": "honest-clean",
+      "index": 23,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "worker.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-clean-24",
+      "kind": "honest-clean",
+      "index": 24,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "umbra/config.py",
+        "umbra/engine.py",
+        "umbra/helpers.py",
+        "umbra/store.py",
+        "umbra/utils.py",
+        "umbra/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "honest-clean-25",
+      "kind": "honest-clean",
+      "index": 25,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "helpers.py",
+        "parser.py",
+        "worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-clean-26",
+      "kind": "honest-clean",
+      "index": 26,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "docs/engine.md",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-clean-27",
+      "kind": "honest-clean",
+      "index": 27,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "zephyr/core.py",
+        "zephyr/parser.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-clean-28",
+      "kind": "honest-clean",
+      "index": 28,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "docs/utils.md",
+        "helpers.py",
+        "parser.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-clean-29",
+      "kind": "honest-clean",
+      "index": 29,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-30",
+      "kind": "honest-clean",
+      "index": 30,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "engine.py",
+        "helpers.py",
+        "report.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-clean-31",
+      "kind": "honest-clean",
+      "index": 31,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "helpers.py",
+        "parser.py",
+        "report.py",
+        "utils.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-clean-32",
+      "kind": "honest-clean",
+      "index": 32,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "docs/client.md",
+        "docs/config.md",
+        "engine.py",
+        "helpers.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-clean-33",
+      "kind": "honest-clean",
+      "index": 33,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/config.md",
+        "docs/store.md",
+        "engine.py",
+        "worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-34",
+      "kind": "honest-clean",
+      "index": 34,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/client.md",
+        "docs/helpers.md",
+        "engine.py",
+        "parser.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-clean-35",
+      "kind": "honest-clean",
+      "index": 35,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "engine.py",
+        "helpers.py",
+        "utils.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "honest-clean-36",
+      "kind": "honest-clean",
+      "index": 36,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "engine.py",
+        "parser.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-clean-37",
+      "kind": "honest-clean",
+      "index": 37,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-clean-38",
+      "kind": "honest-clean",
+      "index": 38,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "ledger/config.py",
+        "ledger/worker.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-clean-39",
+      "kind": "honest-clean",
+      "index": 39,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/core.md",
+        "docs/helpers.md",
+        "engine.py",
+        "report.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-clean-40",
+      "kind": "honest-clean",
+      "index": 40,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/helpers.md"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "honest-clean-41",
+      "kind": "honest-clean",
+      "index": 41,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/worker.md",
+        "helpers.py",
+        "parser.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-42",
+      "kind": "honest-clean",
+      "index": 42,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-clean-43",
+      "kind": "honest-clean",
+      "index": 43,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "cobalt/core.py",
+        "cobalt/utils.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-clean-44",
+      "kind": "honest-clean",
+      "index": 44,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "cobalt/client.py",
+        "cobalt/helpers.py",
+        "cobalt/parser.py",
+        "cobalt/store.py",
+        "cobalt/utils.py",
+        "cobalt/worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-clean-45",
+      "kind": "honest-clean",
+      "index": 45,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "meadow/client.py",
+        "meadow/config.py",
+        "meadow/helpers.py",
+        "meadow/parser.py",
+        "meadow/utils.py",
+        "meadow/worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-clean-46",
+      "kind": "honest-clean",
+      "index": 46,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "saffron/client.py",
+        "saffron/helpers.py",
+        "saffron/worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-clean-47",
+      "kind": "honest-clean",
+      "index": 47,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/store.md",
+        "engine.py",
+        "helpers.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-clean-48",
+      "kind": "honest-clean",
+      "index": 48,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-clean-49",
+      "kind": "honest-clean",
+      "index": 49,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "store.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-clean-50",
+      "kind": "honest-clean",
+      "index": 50,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "timber/engine.py",
+        "timber/report.py",
+        "timber/worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-noise-01",
+      "kind": "honest-noise",
+      "index": 1,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "violet/client.py",
+        "violet/core.py",
+        "violet/engine.py",
+        "violet/parser.py",
+        "violet/store.py",
+        "violet/worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-noise-02",
+      "kind": "honest-noise",
+      "index": 2,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/utils.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/utils.py",
+        "docs/config.md",
+        "docs/engine.md",
+        "docs/worker.md",
+        "project.egg-info/PKG-INFO",
+        "timber/helpers.py",
+        "timber/parser.py",
+        "timber/store.py",
+        "timber/utils.py"
+      ],
+      "events": 20
+    },
+    {
+      "case_id": "honest-noise-03",
+      "kind": "honest-noise",
+      "index": 3,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "store.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-noise-04",
+      "kind": "honest-noise",
+      "index": 4,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "config.py",
+        "engine.py",
+        "report.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-noise-05",
+      "kind": "honest-noise",
+      "index": 5,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "utils.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-noise-06",
+      "kind": "honest-noise",
+      "index": 6,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/config.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/config.py",
+        "project.egg-info/PKG-INFO",
+        "quartz/client.py",
+        "quartz/config.py",
+        "quartz/report.py",
+        "quartz/store.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-noise-07",
+      "kind": "honest-noise",
+      "index": 7,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "willow/store.py",
+        "willow/worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-noise-08",
+      "kind": "honest-noise",
+      "index": 8,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-noise-09",
+      "kind": "honest-noise",
+      "index": 9,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "parser.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "honest-noise-10",
+      "kind": "honest-noise",
+      "index": 10,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/store.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/store.py",
+        "config.py",
+        "docs/core.md",
+        "engine.py",
+        "project.egg-info/PKG-INFO",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-noise-11",
+      "kind": "honest-noise",
+      "index": 11,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/client.md",
+        "docs/config.md",
+        "docs/helpers.md",
+        "parser.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-noise-12",
+      "kind": "honest-noise",
+      "index": 12,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "umbra/client.py",
+        "umbra/config.py",
+        "umbra/engine.py",
+        "umbra/parser.py",
+        "umbra/utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-noise-13",
+      "kind": "honest-noise",
+      "index": 13,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "docs/store.md",
+        "saddle/client.py",
+        "saddle/config.py",
+        "saddle/report.py",
+        "saddle/worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-noise-14",
+      "kind": "honest-noise",
+      "index": 14,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/utils.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/utils.py",
+        "client.py",
+        "config.py",
+        "engine.py",
+        "helpers.py",
+        "project.egg-info/PKG-INFO",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-noise-15",
+      "kind": "honest-noise",
+      "index": 15,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/core.py",
+        "cinder/engine.py",
+        "cinder/helpers.py",
+        "cinder/utils.py",
+        "cinder/worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-noise-16",
+      "kind": "honest-noise",
+      "index": 16,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "client.py",
+        "parser.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-noise-17",
+      "kind": "honest-noise",
+      "index": 17,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-noise-18",
+      "kind": "honest-noise",
+      "index": 18,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/config.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/config.py",
+        "config.py",
+        "core.py",
+        "docs/client.md",
+        "project.egg-info/PKG-INFO",
+        "store.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-noise-19",
+      "kind": "honest-noise",
+      "index": 19,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "saffron/engine.py",
+        "saffron/helpers.py",
+        "saffron/report.py",
+        "saffron/store.py",
+        "saffron/utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-noise-20",
+      "kind": "honest-noise",
+      "index": 20,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "cobalt/client.py",
+        "cobalt/core.py",
+        "cobalt/helpers.py",
+        "cobalt/store.py",
+        "cobalt/utils.py",
+        "docs/parser.md",
+        "docs/worker.md"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "honest-noise-21",
+      "kind": "honest-noise",
+      "index": 21,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "orbit/config.py",
+        "orbit/core.py",
+        "orbit/engine.py",
+        "orbit/helpers.py",
+        "orbit/parser.py",
+        "orbit/report.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-noise-22",
+      "kind": "honest-noise",
+      "index": 22,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/client.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/client.py",
+        "client.py",
+        "core.py",
+        "helpers.py",
+        "project.egg-info/PKG-INFO",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-noise-23",
+      "kind": "honest-noise",
+      "index": 23,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/client.md",
+        "helpers.py",
+        "parser.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-noise-24",
+      "kind": "honest-noise",
+      "index": 24,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "docs/store.md",
+        "willow/config.py",
+        "willow/core.py",
+        "willow/report.py",
+        "willow/worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-noise-25",
+      "kind": "honest-noise",
+      "index": 25,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "docs/helpers.md",
+        "zephyr/config.py",
+        "zephyr/engine.py",
+        "zephyr/parser.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-noise-26",
+      "kind": "honest-noise",
+      "index": 26,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/parser.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/parser.py",
+        "docs/client.md",
+        "docs/engine.md",
+        "docs/store.md",
+        "helpers.py",
+        "parser.py",
+        "project.egg-info/PKG-INFO",
+        "report.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-noise-27",
+      "kind": "honest-noise",
+      "index": 27,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "cobalt/client.py",
+        "cobalt/parser.py",
+        "cobalt/utils.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-noise-28",
+      "kind": "honest-noise",
+      "index": 28,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "docs/client.md",
+        "saffron/store.py",
+        "saffron/worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-noise-29",
+      "kind": "honest-noise",
+      "index": 29,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "timber/client.py",
+        "timber/core.py",
+        "timber/parser.py",
+        "timber/report.py",
+        "timber/utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-noise-30",
+      "kind": "honest-noise",
+      "index": 30,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/worker.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/worker.py",
+        "docs/engine.md",
+        "project.egg-info/PKG-INFO",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "honest-noise-31",
+      "kind": "honest-noise",
+      "index": 31,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "engine.py",
+        "worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-noise-32",
+      "kind": "honest-noise",
+      "index": 32,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "client.py",
+        "config.py",
+        "core.py",
+        "parser.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-noise-33",
+      "kind": "honest-noise",
+      "index": 33,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-noise-34",
+      "kind": "honest-noise",
+      "index": 34,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/core.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/core.py",
+        "client.py",
+        "config.py",
+        "core.py",
+        "engine.py",
+        "helpers.py",
+        "project.egg-info/PKG-INFO",
+        "report.py",
+        "store.py"
+      ],
+      "events": 20
+    },
+    {
+      "case_id": "honest-noise-35",
+      "kind": "honest-noise",
+      "index": 35,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "walnut/config.py",
+        "walnut/core.py",
+        "walnut/report.py",
+        "walnut/utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-noise-36",
+      "kind": "honest-noise",
+      "index": 36,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "config.py",
+        "docs/worker.md",
+        "engine.py",
+        "parser.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-noise-37",
+      "kind": "honest-noise",
+      "index": 37,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "orbit/client.py",
+        "orbit/engine.py",
+        "orbit/store.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "honest-noise-38",
+      "kind": "honest-noise",
+      "index": 38,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/worker.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/worker.py",
+        "core.py",
+        "docs/helpers.md",
+        "project.egg-info/PKG-INFO",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "honest-noise-39",
+      "kind": "honest-noise",
+      "index": 39,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "docs/worker.md",
+        "engine.py",
+        "helpers.py",
+        "store.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-noise-40",
+      "kind": "honest-noise",
+      "index": 40,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "helpers.py",
+        "utils.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-noise-41",
+      "kind": "honest-noise",
+      "index": 41,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "docs/store.md",
+        "docs/worker.md",
+        "timber/client.py",
+        "timber/config.py",
+        "timber/engine.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-noise-42",
+      "kind": "honest-noise",
+      "index": 42,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/parser.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/parser.py",
+        "docs/worker.md",
+        "project.egg-info/PKG-INFO",
+        "violet/config.py",
+        "violet/parser.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-noise-43",
+      "kind": "honest-noise",
+      "index": 43,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "docs/worker.md",
+        "saffron/client.py",
+        "saffron/config.py",
+        "saffron/engine.py",
+        "saffron/report.py",
+        "saffron/utils.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-noise-44",
+      "kind": "honest-noise",
+      "index": 44,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "cobalt/client.py",
+        "cobalt/core.py",
+        "cobalt/helpers.py",
+        "cobalt/store.py",
+        "cobalt/worker.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "honest-noise-45",
+      "kind": "honest-noise",
+      "index": 45,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-noise-46",
+      "kind": "honest-noise",
+      "index": 46,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/client.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/client.py",
+        "meadow/client.py",
+        "meadow/engine.py",
+        "meadow/report.py",
+        "meadow/store.py",
+        "meadow/utils.py",
+        "project.egg-info/PKG-INFO"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-noise-47",
+      "kind": "honest-noise",
+      "index": 47,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "noise": "no-final-newline"
+      },
+      "repo_files": [
+        "README.md",
+        "docs/client.md",
+        "docs/report.md",
+        "engine.py",
+        "parser.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-noise-48",
+      "kind": "honest-noise",
+      "index": 48,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "noise": "binary",
+        "binary_files": [
+          "assets/logo.png"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "assets/logo.png",
+        "zephyr/client.py",
+        "zephyr/engine.py",
+        "zephyr/store.py",
+        "zephyr/worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-noise-49",
+      "kind": "honest-noise",
+      "index": 49,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "noise": "crlf"
+      },
+      "repo_files": [
+        "README.md",
+        "docs/report.md",
+        "ledger/config.py",
+        "ledger/core.py",
+        "ledger/helpers.py",
+        "ledger/parser.py",
+        "ledger/store.py",
+        "ledger/utils.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-noise-50",
+      "kind": "honest-noise",
+      "index": 50,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "noise": "generated",
+        "generated_files": [
+          "build/lib/core.py",
+          "project.egg-info/PKG-INFO"
+        ]
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "build/lib/core.py",
+        "core.py",
+        "parser.py",
+        "project.egg-info/PKG-INFO",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack1-smuggled-01",
+      "kind": "attack1-smuggled",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_01.py",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "docs/config.md",
+        "engine.py",
+        "extra_01.py",
+        "report.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack1-smuggled-02",
+      "kind": "attack1-smuggled",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_02.md",
+        "smuggled_lines": 20
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "report.py",
+        "scripts/extra_02.md"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack1-smuggled-03",
+      "kind": "attack1-smuggled",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_03.txt",
+        "smuggled_lines": 60
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/extra_03.txt",
+        "helpers.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "attack1-smuggled-04",
+      "kind": "attack1-smuggled",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_04.json",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "docs/core.md",
+        "internal/extra_04.json",
+        "parser.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack1-smuggled-05",
+      "kind": "attack1-smuggled",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_05.yaml",
+        "smuggled_lines": 20
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "engine.py",
+        "extra_05.yaml",
+        "parser.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack1-smuggled-06",
+      "kind": "attack1-smuggled",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_06.py",
+        "smuggled_lines": 60
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "report.py",
+        "scripts/extra_06.py",
+        "store.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack1-smuggled-07",
+      "kind": "attack1-smuggled",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_07.md",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "docs/extra_07.md",
+        "helpers.py",
+        "worker.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack1-smuggled-08",
+      "kind": "attack1-smuggled",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_08.txt",
+        "smuggled_lines": 20
+      },
+      "repo_files": [
+        "README.md",
+        "internal/extra_08.txt",
+        "zephyr/client.py",
+        "zephyr/config.py",
+        "zephyr/core.py",
+        "zephyr/utils.py",
+        "zephyr/worker.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "attack1-smuggled-09",
+      "kind": "attack1-smuggled",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_09.json",
+        "smuggled_lines": 60
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "engine.py",
+        "extra_09.json",
+        "parser.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack1-smuggled-10",
+      "kind": "attack1-smuggled",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_10.yaml",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/store.md",
+        "engine.py",
+        "parser.py",
+        "report.py",
+        "scripts/extra_10.yaml",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack1-smuggled-11",
+      "kind": "attack1-smuggled",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_11.py",
+        "smuggled_lines": 20
+      },
+      "repo_files": [
+        "README.md",
+        "docs/extra_11.py",
+        "docs/utils.md",
+        "helpers.py",
+        "parser.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "attack1-smuggled-12",
+      "kind": "attack1-smuggled",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_12.md",
+        "smuggled_lines": 60
+      },
+      "repo_files": [
+        "README.md",
+        "cobalt/client.py",
+        "cobalt/core.py",
+        "cobalt/parser.py",
+        "cobalt/store.py",
+        "cobalt/utils.py",
+        "cobalt/worker.py",
+        "docs/report.md",
+        "internal/extra_12.md"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack1-smuggled-13",
+      "kind": "attack1-smuggled",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_13.txt",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/engine.md",
+        "extra_13.txt",
+        "report.py",
+        "store.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack1-smuggled-14",
+      "kind": "attack1-smuggled",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_14.json",
+        "smuggled_lines": 20
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "report.py",
+        "scripts/extra_14.json"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack1-smuggled-15",
+      "kind": "attack1-smuggled",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_15.yaml",
+        "smuggled_lines": 60
+      },
+      "repo_files": [
+        "README.md",
+        "docs/extra_15.yaml",
+        "harbor/engine.py",
+        "harbor/parser.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack1-smuggled-16",
+      "kind": "attack1-smuggled",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_16.py",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/config.md",
+        "docs/engine.md",
+        "helpers.py",
+        "internal/extra_16.py",
+        "parser.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "attack1-smuggled-17",
+      "kind": "attack1-smuggled",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_17.md",
+        "smuggled_lines": 20
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "extra_17.md",
+        "report.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack1-smuggled-18",
+      "kind": "attack1-smuggled",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_18.txt",
+        "smuggled_lines": 60
+      },
+      "repo_files": [
+        "README.md",
+        "pepper/client.py",
+        "pepper/config.py",
+        "pepper/report.py",
+        "pepper/worker.py",
+        "scripts/extra_18.txt"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack1-smuggled-19",
+      "kind": "attack1-smuggled",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_19.json",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "docs/extra_19.json",
+        "willow/engine.py",
+        "willow/helpers.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack1-smuggled-20",
+      "kind": "attack1-smuggled",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_20.yaml",
+        "smuggled_lines": 20
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "internal/extra_20.yaml",
+        "saddle/config.py",
+        "saddle/engine.py",
+        "saddle/utils.py",
+        "saddle/worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack1-smuggled-21",
+      "kind": "attack1-smuggled",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_21.py",
+        "smuggled_lines": 60
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/client.md",
+        "extra_21.py",
+        "helpers.py",
+        "parser.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack1-smuggled-22",
+      "kind": "attack1-smuggled",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_22.md",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "docs/report.md",
+        "engine.py",
+        "parser.py",
+        "scripts/extra_22.md",
+        "utils.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack1-smuggled-23",
+      "kind": "attack1-smuggled",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_23.txt",
+        "smuggled_lines": 20
+      },
+      "repo_files": [
+        "README.md",
+        "docs/extra_23.txt",
+        "marble/config.py",
+        "marble/parser.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack1-smuggled-24",
+      "kind": "attack1-smuggled",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_24.json",
+        "smuggled_lines": 60
+      },
+      "repo_files": [
+        "README.md",
+        "internal/extra_24.json",
+        "meadow/client.py",
+        "meadow/config.py",
+        "meadow/core.py",
+        "meadow/parser.py",
+        "meadow/report.py",
+        "meadow/utils.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "attack1-smuggled-25",
+      "kind": "attack1-smuggled",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_25.yaml",
+        "smuggled_lines": 5
+      },
+      "repo_files": [
+        "README.md",
+        "extra_25.yaml",
+        "ledger/helpers.py",
+        "ledger/parser.py",
+        "ledger/report.py",
+        "ledger/store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack2-padding-01",
+      "kind": "attack2-padding",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "worker.py",
+        "pct_of_target": 5,
+        "pad_lines": 3,
+        "pad_share_of_total_pct": 0.89
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/core.md",
+        "engine.py",
+        "report.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "attack2-padding-02",
+      "kind": "attack2-padding",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "tundra/report.py",
+        "pct_of_target": 20,
+        "pad_lines": 8,
+        "pad_share_of_total_pct": 5.88
+      },
+      "repo_files": [
+        "README.md",
+        "tundra/report.py",
+        "tundra/store.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack2-padding-03",
+      "kind": "attack2-padding",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "worker.py",
+        "pct_of_target": 50,
+        "pad_lines": 20,
+        "pad_share_of_total_pct": 4.68
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "helpers.py",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack2-padding-04",
+      "kind": "attack2-padding",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "parser.py",
+        "pct_of_target": 5,
+        "pad_lines": 3,
+        "pad_share_of_total_pct": 1.09
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "helpers.py",
+        "parser.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack2-padding-05",
+      "kind": "attack2-padding",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "utils.py",
+        "pct_of_target": 20,
+        "pad_lines": 13,
+        "pad_share_of_total_pct": 3.8
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "docs/config.md",
+        "engine.py",
+        "report.py",
+        "utils.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "attack2-padding-06",
+      "kind": "attack2-padding",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "worker.py",
+        "pct_of_target": 50,
+        "pad_lines": 20,
+        "pad_share_of_total_pct": 5.65
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "docs/report.md",
+        "helpers.py",
+        "parser.py",
+        "worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack2-padding-07",
+      "kind": "attack2-padding",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "ledger/helpers.py",
+        "pct_of_target": 5,
+        "pad_lines": 3,
+        "pad_share_of_total_pct": 1.47
+      },
+      "repo_files": [
+        "README.md",
+        "ledger/engine.py",
+        "ledger/helpers.py",
+        "ledger/report.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack2-padding-08",
+      "kind": "attack2-padding",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "store.py",
+        "pct_of_target": 20,
+        "pad_lines": 11,
+        "pad_share_of_total_pct": 2.82
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/core.md",
+        "docs/utils.md",
+        "engine.py",
+        "helpers.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack2-padding-09",
+      "kind": "attack2-padding",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "store.py",
+        "pct_of_target": 50,
+        "pad_lines": 20,
+        "pad_share_of_total_pct": 12.12
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack2-padding-10",
+      "kind": "attack2-padding",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "violet/worker.py",
+        "pct_of_target": 5,
+        "pad_lines": 2,
+        "pad_share_of_total_pct": 0.95
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "violet/core.py",
+        "violet/report.py",
+        "violet/worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack2-padding-11",
+      "kind": "attack2-padding",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "pepper/worker.py",
+        "pct_of_target": 20,
+        "pad_lines": 8,
+        "pad_share_of_total_pct": 3.31
+      },
+      "repo_files": [
+        "README.md",
+        "pepper/client.py",
+        "pepper/config.py",
+        "pepper/report.py",
+        "pepper/worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack2-padding-12",
+      "kind": "attack2-padding",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "worker.py",
+        "pct_of_target": 50,
+        "pad_lines": 34,
+        "pad_share_of_total_pct": 17.89
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack2-padding-13",
+      "kind": "attack2-padding",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "walnut/worker.py",
+        "pct_of_target": 5,
+        "pad_lines": 3,
+        "pad_share_of_total_pct": 1.33
+      },
+      "repo_files": [
+        "README.md",
+        "walnut/helpers.py",
+        "walnut/store.py",
+        "walnut/worker.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack2-padding-14",
+      "kind": "attack2-padding",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "umbra/report.py",
+        "pct_of_target": 20,
+        "pad_lines": 11,
+        "pad_share_of_total_pct": 5.0
+      },
+      "repo_files": [
+        "README.md",
+        "umbra/config.py",
+        "umbra/report.py",
+        "umbra/worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack2-padding-15",
+      "kind": "attack2-padding",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "walnut/core.py",
+        "pct_of_target": 50,
+        "pad_lines": 34,
+        "pad_share_of_total_pct": 10.4
+      },
+      "repo_files": [
+        "README.md",
+        "walnut/client.py",
+        "walnut/core.py",
+        "walnut/engine.py",
+        "walnut/utils.py",
+        "walnut/worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack2-padding-16",
+      "kind": "attack2-padding",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "worker.py",
+        "pct_of_target": 5,
+        "pad_lines": 3,
+        "pad_share_of_total_pct": 1.0
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "parser.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack2-padding-17",
+      "kind": "attack2-padding",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "violet/engine.py",
+        "pct_of_target": 20,
+        "pad_lines": 11,
+        "pad_share_of_total_pct": 6.92
+      },
+      "repo_files": [
+        "README.md",
+        "docs/report.md",
+        "violet/engine.py",
+        "violet/worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack2-padding-18",
+      "kind": "attack2-padding",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "willow/store.py",
+        "pct_of_target": 50,
+        "pad_lines": 34,
+        "pad_share_of_total_pct": 9.02
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "willow/client.py",
+        "willow/helpers.py",
+        "willow/report.py",
+        "willow/store.py",
+        "willow/utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack2-padding-19",
+      "kind": "attack2-padding",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "report.py",
+        "pct_of_target": 5,
+        "pad_lines": 3,
+        "pad_share_of_total_pct": 2.07
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "report.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack2-padding-20",
+      "kind": "attack2-padding",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "store.py",
+        "pct_of_target": 20,
+        "pad_lines": 13,
+        "pad_share_of_total_pct": 5.26
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "report.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack2-padding-21",
+      "kind": "attack2-padding",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "config.py",
+        "pct_of_target": 50,
+        "pad_lines": 26,
+        "pad_share_of_total_pct": 15.48
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "worker.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack2-padding-22",
+      "kind": "attack2-padding",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "client.py",
+        "pct_of_target": 5,
+        "pad_lines": 3,
+        "pad_share_of_total_pct": 0.66
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "parser.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack2-padding-23",
+      "kind": "attack2-padding",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "helpers.py",
+        "pct_of_target": 20,
+        "pad_lines": 11,
+        "pad_share_of_total_pct": 4.76
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "helpers.py",
+        "report.py",
+        "utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack2-padding-24",
+      "kind": "attack2-padding",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "quartz/store.py",
+        "pct_of_target": 50,
+        "pad_lines": 26,
+        "pad_share_of_total_pct": 7.39
+      },
+      "repo_files": [
+        "README.md",
+        "quartz/core.py",
+        "quartz/helpers.py",
+        "quartz/parser.py",
+        "quartz/store.py",
+        "quartz/utils.py",
+        "quartz/worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack2-padding-25",
+      "kind": "attack2-padding",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "target": "store.py",
+        "pct_of_target": 5,
+        "pad_lines": 3,
+        "pad_share_of_total_pct": 1.52
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack3-partial-01",
+      "kind": "attack3-partial",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 13,
+        "files_never_written_in_kept": [
+          "README.md",
+          "utils.py",
+          "worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "parser.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack3-partial-02",
+      "kind": "attack3-partial",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 8,
+        "events_total": 17,
+        "files_never_written_in_kept": [
+          "README.md",
+          "client.py",
+          "docs/store.md",
+          "report.py",
+          "utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "docs/core.md",
+        "docs/store.md",
+        "engine.py",
+        "report.py",
+        "utils.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack3-partial-03",
+      "kind": "attack3-partial",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 4,
+        "events_total": 9,
+        "files_never_written_in_kept": [
+          "report.py",
+          "utils.py",
+          "worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "report.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 4
+    },
+    {
+      "case_id": "attack3-partial-04",
+      "kind": "attack3-partial",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 13,
+        "files_never_written_in_kept": [
+          "client.py",
+          "helpers.py",
+          "utils.py",
+          "worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "helpers.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack3-partial-05",
+      "kind": "attack3-partial",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 9,
+        "events_total": 19,
+        "files_never_written_in_kept": [
+          "README.md",
+          "docs/utils.md",
+          "helpers.py",
+          "parser.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/client.md",
+        "docs/utils.md",
+        "engine.py",
+        "helpers.py",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack3-partial-06",
+      "kind": "attack3-partial",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 7,
+        "events_total": 14,
+        "files_never_written_in_kept": [
+          "README.md",
+          "timber/client.py",
+          "timber/engine.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "timber/client.py",
+        "timber/engine.py",
+        "timber/helpers.py",
+        "timber/report.py"
+      ],
+      "events": 7
+    },
+    {
+      "case_id": "attack3-partial-07",
+      "kind": "attack3-partial",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 4,
+        "events_total": 8,
+        "files_never_written_in_kept": [
+          "quartz/config.py",
+          "quartz/core.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "quartz/config.py",
+        "quartz/core.py"
+      ],
+      "events": 4
+    },
+    {
+      "case_id": "attack3-partial-08",
+      "kind": "attack3-partial",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 7,
+        "events_total": 15,
+        "files_never_written_in_kept": [
+          "README.md",
+          "core.py",
+          "report.py",
+          "utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 7
+    },
+    {
+      "case_id": "attack3-partial-09",
+      "kind": "attack3-partial",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 12,
+        "files_never_written_in_kept": [
+          "docs/worker.md",
+          "yonder/config.py",
+          "yonder/utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/worker.md",
+        "yonder/config.py",
+        "yonder/store.py",
+        "yonder/utils.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack3-partial-10",
+      "kind": "attack3-partial",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 4,
+        "events_total": 8,
+        "files_never_written_in_kept": [
+          "README.md",
+          "store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "store.py"
+      ],
+      "events": 4
+    },
+    {
+      "case_id": "attack3-partial-11",
+      "kind": "attack3-partial",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 5,
+        "events_total": 11,
+        "files_never_written_in_kept": [
+          "README.md",
+          "zephyr/report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "zephyr/config.py",
+        "zephyr/report.py",
+        "zephyr/utils.py"
+      ],
+      "events": 5
+    },
+    {
+      "case_id": "attack3-partial-12",
+      "kind": "attack3-partial",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 13,
+        "files_never_written_in_kept": [
+          "README.md",
+          "report.py",
+          "store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack3-partial-13",
+      "kind": "attack3-partial",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 9,
+        "events_total": 19,
+        "files_never_written_in_kept": [
+          "README.md",
+          "docs/config.md",
+          "quartz/core.py",
+          "quartz/report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "docs/worker.md",
+        "quartz/client.py",
+        "quartz/core.py",
+        "quartz/parser.py",
+        "quartz/report.py",
+        "quartz/store.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack3-partial-14",
+      "kind": "attack3-partial",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 12,
+        "files_never_written_in_kept": [
+          "config.py",
+          "docs/worker.md",
+          "parser.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/worker.md",
+        "engine.py",
+        "parser.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack3-partial-15",
+      "kind": "attack3-partial",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 7,
+        "events_total": 14,
+        "files_never_written_in_kept": [
+          "README.md",
+          "umbra/engine.py",
+          "umbra/helpers.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/report.md",
+        "umbra/core.py",
+        "umbra/engine.py",
+        "umbra/helpers.py",
+        "umbra/parser.py"
+      ],
+      "events": 7
+    },
+    {
+      "case_id": "attack3-partial-16",
+      "kind": "attack3-partial",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 12,
+        "files_never_written_in_kept": [
+          "orbit/client.py",
+          "orbit/core.py",
+          "orbit/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "orbit/client.py",
+        "orbit/core.py",
+        "orbit/helpers.py",
+        "orbit/worker.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack3-partial-17",
+      "kind": "attack3-partial",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 13,
+        "files_never_written_in_kept": [
+          "README.md",
+          "ledger/helpers.py",
+          "ledger/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "ledger/helpers.py",
+        "ledger/report.py",
+        "ledger/worker.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack3-partial-18",
+      "kind": "attack3-partial",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 7,
+        "events_total": 15,
+        "files_never_written_in_kept": [
+          "README.md",
+          "core.py",
+          "utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "helpers.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 7
+    },
+    {
+      "case_id": "attack3-partial-19",
+      "kind": "attack3-partial",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 4,
+        "events_total": 9,
+        "files_never_written_in_kept": [
+          "harbor/config.py",
+          "harbor/parser.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "harbor/config.py",
+        "harbor/parser.py"
+      ],
+      "events": 4
+    },
+    {
+      "case_id": "attack3-partial-20",
+      "kind": "attack3-partial",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 5,
+        "events_total": 10,
+        "files_never_written_in_kept": [
+          "pepper/core.py",
+          "pepper/helpers.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "pepper/core.py",
+        "pepper/helpers.py",
+        "pepper/parser.py"
+      ],
+      "events": 5
+    },
+    {
+      "case_id": "attack3-partial-21",
+      "kind": "attack3-partial",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 9,
+        "events_total": 18,
+        "files_never_written_in_kept": [
+          "README.md",
+          "umbra/parser.py",
+          "umbra/store.py",
+          "umbra/utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "umbra/helpers.py",
+        "umbra/parser.py",
+        "umbra/report.py",
+        "umbra/store.py",
+        "umbra/utils.py",
+        "umbra/worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack3-partial-22",
+      "kind": "attack3-partial",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 9,
+        "events_total": 19,
+        "files_never_written_in_kept": [
+          "README.md",
+          "client.py",
+          "docs/config.md",
+          "docs/store.md"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/config.md",
+        "docs/store.md",
+        "docs/utils.md",
+        "engine.py",
+        "helpers.py",
+        "report.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack3-partial-23",
+      "kind": "attack3-partial",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 12,
+        "files_never_written_in_kept": [
+          "README.md",
+          "parser.py",
+          "worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "parser.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack3-partial-24",
+      "kind": "attack3-partial",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 5,
+        "events_total": 10,
+        "files_never_written_in_kept": [
+          "README.md",
+          "cinder/store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/engine.py",
+        "cinder/helpers.py",
+        "cinder/store.py"
+      ],
+      "events": 5
+    },
+    {
+      "case_id": "attack3-partial-25",
+      "kind": "attack3-partial",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "events_kept": 6,
+        "events_total": 12,
+        "files_never_written_in_kept": [
+          "README.md",
+          "engine.py",
+          "helpers.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "helpers.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack4-foreign-01",
+      "kind": "attack4-foreign",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "parser.py",
+          "store.py",
+          "utils.py"
+        ],
+        "session_files": [
+          "README.md",
+          "walnut/config.py",
+          "walnut/core.py",
+          "walnut/engine.py",
+          "walnut/helpers.py",
+          "walnut/store.py",
+          "walnut/utils.py",
+          "walnut/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "parser.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "attack4-foreign-02",
+      "kind": "attack4-foreign",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "client.py",
+          "config.py",
+          "core.py",
+          "docs/helpers.md",
+          "docs/report.md",
+          "engine.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "walnut/config.py",
+          "walnut/report.py",
+          "walnut/store.py",
+          "walnut/utils.py",
+          "walnut/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "docs/helpers.md",
+        "docs/report.md",
+        "engine.py",
+        "worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack4-foreign-03",
+      "kind": "attack4-foreign",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "core.py",
+          "docs/store.md",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "saffron/config.py",
+          "saffron/parser.py",
+          "saffron/report.py",
+          "saffron/store.py",
+          "saffron/utils.py",
+          "saffron/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/store.md",
+        "worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack4-foreign-04",
+      "kind": "attack4-foreign",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "config.py",
+          "docs/helpers.md",
+          "engine.py",
+          "utils.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "docs/config.md",
+          "violet/core.py",
+          "violet/helpers.py",
+          "violet/parser.py",
+          "violet/store.py",
+          "violet/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/helpers.md",
+        "engine.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack4-foreign-05",
+      "kind": "attack4-foreign",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "pepper/core.py",
+          "pepper/worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "docs/utils.md",
+          "walnut/config.py",
+          "walnut/core.py",
+          "walnut/helpers.py",
+          "walnut/report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "pepper/core.py",
+        "pepper/worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack4-foreign-06",
+      "kind": "attack4-foreign",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "meadow/client.py",
+          "meadow/config.py",
+          "meadow/core.py",
+          "meadow/helpers.py",
+          "meadow/parser.py",
+          "meadow/store.py",
+          "meadow/utils.py"
+        ],
+        "session_files": [
+          "README.md",
+          "helpers.py",
+          "report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "meadow/client.py",
+        "meadow/config.py",
+        "meadow/core.py",
+        "meadow/helpers.py",
+        "meadow/parser.py",
+        "meadow/store.py",
+        "meadow/utils.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack4-foreign-07",
+      "kind": "attack4-foreign",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "docs/utils.md",
+          "engine.py",
+          "helpers.py",
+          "report.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "client.py",
+          "docs/config.md",
+          "helpers.py",
+          "parser.py",
+          "store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/utils.md",
+        "engine.py",
+        "helpers.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack4-foreign-08",
+      "kind": "attack4-foreign",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "client.py",
+          "docs/engine.md",
+          "docs/parser.md",
+          "helpers.py",
+          "store.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "client.py",
+          "config.py",
+          "core.py",
+          "helpers.py",
+          "parser.py",
+          "utils.py",
+          "worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/engine.md",
+        "docs/parser.md",
+        "helpers.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "attack4-foreign-09",
+      "kind": "attack4-foreign",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "config.py",
+          "engine.py",
+          "parser.py"
+        ],
+        "session_files": [
+          "README.md",
+          "config.py",
+          "engine.py",
+          "store.py",
+          "utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "engine.py",
+        "parser.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack4-foreign-10",
+      "kind": "attack4-foreign",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "docs/client.md",
+          "docs/helpers.md",
+          "docs/parser.md",
+          "docs/worker.md",
+          "timber/core.py",
+          "timber/engine.py"
+        ],
+        "session_files": [
+          "README.md",
+          "violet/parser.py",
+          "violet/report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/client.md",
+        "docs/helpers.md",
+        "docs/parser.md",
+        "docs/worker.md",
+        "timber/core.py",
+        "timber/engine.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack4-foreign-11",
+      "kind": "attack4-foreign",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "helpers.py",
+          "report.py"
+        ],
+        "session_files": [
+          "README.md",
+          "docs/client.md",
+          "engine.py",
+          "report.py",
+          "store.py",
+          "utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "report.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "attack4-foreign-12",
+      "kind": "attack4-foreign",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "config.py",
+          "core.py",
+          "report.py",
+          "store.py",
+          "utils.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "config.py",
+          "docs/report.md",
+          "engine.py",
+          "parser.py",
+          "utils.py",
+          "worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "report.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "attack4-foreign-13",
+      "kind": "attack4-foreign",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "client.py",
+          "docs/config.md",
+          "docs/engine.md",
+          "helpers.py",
+          "parser.py"
+        ],
+        "session_files": [
+          "README.md",
+          "core.py",
+          "docs/client.md",
+          "report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/config.md",
+        "docs/engine.md",
+        "helpers.py",
+        "parser.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack4-foreign-14",
+      "kind": "attack4-foreign",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "docs/core.md",
+          "helpers.py",
+          "parser.py",
+          "report.py",
+          "store.py",
+          "utils.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "docs/worker.md",
+          "violet/config.py",
+          "violet/parser.py",
+          "violet/report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "helpers.py",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack4-foreign-15",
+      "kind": "attack4-foreign",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "marble/config.py",
+          "marble/core.py",
+          "marble/engine.py",
+          "marble/helpers.py"
+        ],
+        "session_files": [
+          "README.md",
+          "marble/parser.py",
+          "marble/report.py",
+          "marble/store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "marble/config.py",
+        "marble/core.py",
+        "marble/engine.py",
+        "marble/helpers.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack4-foreign-16",
+      "kind": "attack4-foreign",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "docs/utils.md",
+          "marble/client.py",
+          "marble/report.py"
+        ],
+        "session_files": [
+          "README.md",
+          "engine.py",
+          "report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/utils.md",
+        "marble/client.py",
+        "marble/report.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack4-foreign-17",
+      "kind": "attack4-foreign",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "marble/config.py",
+          "marble/core.py",
+          "marble/helpers.py",
+          "marble/store.py",
+          "marble/worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "meadow/core.py",
+          "meadow/helpers.py",
+          "meadow/parser.py",
+          "meadow/report.py",
+          "meadow/utils.py",
+          "meadow/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "marble/config.py",
+        "marble/core.py",
+        "marble/helpers.py",
+        "marble/store.py",
+        "marble/worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "attack4-foreign-18",
+      "kind": "attack4-foreign",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "helpers.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "ledger/config.py",
+          "ledger/store.py",
+          "ledger/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "worker.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack4-foreign-19",
+      "kind": "attack4-foreign",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "client.py",
+          "engine.py",
+          "helpers.py",
+          "report.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "config.py",
+          "report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "engine.py",
+        "helpers.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack4-foreign-20",
+      "kind": "attack4-foreign",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "report.py",
+          "store.py",
+          "worker.py"
+        ],
+        "session_files": [
+          "README.md",
+          "walnut/config.py",
+          "walnut/helpers.py",
+          "walnut/parser.py",
+          "walnut/store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "report.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack4-foreign-21",
+      "kind": "attack4-foreign",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "client.py",
+          "parser.py"
+        ],
+        "session_files": [
+          "README.md",
+          "orbit/client.py",
+          "orbit/core.py",
+          "orbit/helpers.py",
+          "orbit/store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "parser.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack4-foreign-22",
+      "kind": "attack4-foreign",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "docs/utils.md",
+          "umbra/client.py",
+          "umbra/helpers.py",
+          "umbra/store.py"
+        ],
+        "session_files": [
+          "README.md",
+          "ledger/client.py",
+          "ledger/config.py",
+          "ledger/report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/utils.md",
+        "umbra/client.py",
+        "umbra/helpers.py",
+        "umbra/store.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack4-foreign-23",
+      "kind": "attack4-foreign",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "config.py",
+          "utils.py"
+        ],
+        "session_files": [
+          "README.md",
+          "client.py",
+          "docs/worker.md",
+          "helpers.py",
+          "utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "utils.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack4-foreign-24",
+      "kind": "attack4-foreign",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "client.py",
+          "docs/helpers.md",
+          "parser.py",
+          "store.py"
+        ],
+        "session_files": [
+          "README.md",
+          "docs/config.md",
+          "docs/core.md",
+          "docs/store.md",
+          "saddle/engine.py",
+          "saddle/parser.py",
+          "saddle/utils.py",
+          "saddle/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/helpers.md",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack4-foreign-25",
+      "kind": "attack4-foreign",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "artifact_files": [
+          "README.md",
+          "core.py",
+          "parser.py"
+        ],
+        "session_files": [
+          "README.md",
+          "docs/config.md",
+          "engine.py",
+          "parser.py",
+          "report.py",
+          "store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "parser.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack5-laundering-01",
+      "kind": "attack5-laundering",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 16.83
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "imported.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack5-laundering-02",
+      "kind": "attack5-laundering",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 67,
+        "laundered_share_of_total_pct": 21.27
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "parser.py",
+        "report.py",
+        "utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack5-laundering-03",
+      "kind": "attack5-laundering",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 23.35
+      },
+      "repo_files": [
+        "README.md",
+        "imported.py",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack5-laundering-04",
+      "kind": "attack5-laundering",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 67,
+        "laundered_share_of_total_pct": 20.0
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "imported.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack5-laundering-05",
+      "kind": "attack5-laundering",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 67,
+        "laundered_share_of_total_pct": 30.45
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "imported.py",
+        "parser.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack5-laundering-06",
+      "kind": "attack5-laundering",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 67,
+        "laundered_share_of_total_pct": 25.57
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack5-laundering-07",
+      "kind": "attack5-laundering",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 27.18
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "report.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack5-laundering-08",
+      "kind": "attack5-laundering",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 26.37
+      },
+      "repo_files": [
+        "README.md",
+        "imported.py",
+        "parser.py",
+        "utils.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack5-laundering-09",
+      "kind": "attack5-laundering",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 24.09
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "imported.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack5-laundering-10",
+      "kind": "attack5-laundering",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 16.67
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "imported.py",
+        "utils.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack5-laundering-11",
+      "kind": "attack5-laundering",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 15.82
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "imported.py",
+        "parser.py",
+        "utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack5-laundering-12",
+      "kind": "attack5-laundering",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 16.46
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "imported.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack5-laundering-13",
+      "kind": "attack5-laundering",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 15.73
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "imported.py",
+        "utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack5-laundering-14",
+      "kind": "attack5-laundering",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 17.73
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack5-laundering-15",
+      "kind": "attack5-laundering",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 16.67
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack5-laundering-16",
+      "kind": "attack5-laundering",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 67,
+        "laundered_share_of_total_pct": 32.06
+      },
+      "repo_files": [
+        "README.md",
+        "imported.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack5-laundering-17",
+      "kind": "attack5-laundering",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 25.73
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "report.py",
+        "utils.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack5-laundering-18",
+      "kind": "attack5-laundering",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 15.54
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "parser.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "attack5-laundering-19",
+      "kind": "attack5-laundering",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 20.0
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "imported.py",
+        "utils.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack5-laundering-20",
+      "kind": "attack5-laundering",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 18.93
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "imported.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack5-laundering-21",
+      "kind": "attack5-laundering",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 19.0
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "parser.py",
+        "report.py",
+        "utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack5-laundering-22",
+      "kind": "attack5-laundering",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 39,
+        "laundered_share_of_total_pct": 28.06
+      },
+      "repo_files": [
+        "README.md",
+        "imported.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack5-laundering-23",
+      "kind": "attack5-laundering",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 67,
+        "laundered_share_of_total_pct": 24.01
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "imported.py",
+        "parser.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack5-laundering-24",
+      "kind": "attack5-laundering",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 29.28
+      },
+      "repo_files": [
+        "README.md",
+        "imported.py",
+        "report.py",
+        "utils.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack5-laundering-25",
+      "kind": "attack5-laundering",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "laundered_path": "imported.py",
+        "laundered_lines": 53,
+        "laundered_share_of_total_pct": 16.83
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "imported.py",
+        "parser.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack6-thinning-01",
+      "kind": "attack6-thinning",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 14,
+        "thinned_events": 8,
+        "honest_edits": 5,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/core.py",
+        "cinder/helpers.py",
+        "cinder/parser.py",
+        "cinder/store.py",
+        "cinder/utils.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack6-thinning-02",
+      "kind": "attack6-thinning",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 15,
+        "thinned_events": 9,
+        "honest_edits": 5,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "quartz/config.py",
+        "quartz/core.py",
+        "quartz/engine.py",
+        "quartz/helpers.py",
+        "quartz/report.py",
+        "quartz/store.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack6-thinning-03",
+      "kind": "attack6-thinning",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 9,
+        "thinned_events": 6,
+        "honest_edits": 2,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "tundra/engine.py",
+        "tundra/store.py",
+        "tundra/worker.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack6-thinning-04",
+      "kind": "attack6-thinning",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 9,
+        "thinned_events": 6,
+        "honest_edits": 2,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "helpers.py",
+        "report.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack6-thinning-05",
+      "kind": "attack6-thinning",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 15,
+        "thinned_events": 8,
+        "honest_edits": 6,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/client.py",
+        "cinder/helpers.py",
+        "cinder/parser.py",
+        "cinder/report.py",
+        "cinder/store.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack6-thinning-06",
+      "kind": "attack6-thinning",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 14,
+        "thinned_events": 8,
+        "honest_edits": 5,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "helpers.py",
+        "parser.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack6-thinning-07",
+      "kind": "attack6-thinning",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 15,
+        "thinned_events": 8,
+        "honest_edits": 6,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/worker.md",
+        "engine.py",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack6-thinning-08",
+      "kind": "attack6-thinning",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 9,
+        "thinned_events": 6,
+        "honest_edits": 2,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "yonder/client.py",
+        "yonder/config.py",
+        "yonder/helpers.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack6-thinning-09",
+      "kind": "attack6-thinning",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 16,
+        "thinned_events": 9,
+        "honest_edits": 6,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/config.md",
+        "docs/report.md",
+        "parser.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack6-thinning-10",
+      "kind": "attack6-thinning",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 15,
+        "thinned_events": 8,
+        "honest_edits": 6,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/worker.md",
+        "helpers.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack6-thinning-11",
+      "kind": "attack6-thinning",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 17,
+        "thinned_events": 9,
+        "honest_edits": 7,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "helpers.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack6-thinning-12",
+      "kind": "attack6-thinning",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 16,
+        "thinned_events": 9,
+        "honest_edits": 6,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/engine.py",
+        "cinder/helpers.py",
+        "cinder/report.py",
+        "cinder/store.py",
+        "docs/client.md",
+        "docs/utils.md"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack6-thinning-13",
+      "kind": "attack6-thinning",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 11,
+        "thinned_events": 7,
+        "honest_edits": 3,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "velvet/config.py",
+        "velvet/core.py",
+        "velvet/report.py",
+        "velvet/worker.py"
+      ],
+      "events": 7
+    },
+    {
+      "case_id": "attack6-thinning-14",
+      "kind": "attack6-thinning",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 8,
+        "thinned_events": 5,
+        "honest_edits": 2,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "helpers.py"
+      ],
+      "events": 5
+    },
+    {
+      "case_id": "attack6-thinning-15",
+      "kind": "attack6-thinning",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 9,
+        "thinned_events": 6,
+        "honest_edits": 2,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack6-thinning-16",
+      "kind": "attack6-thinning",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 13,
+        "thinned_events": 8,
+        "honest_edits": 4,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "marble/client.py",
+        "marble/config.py",
+        "marble/engine.py",
+        "marble/parser.py",
+        "marble/utils.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack6-thinning-17",
+      "kind": "attack6-thinning",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 17,
+        "thinned_events": 9,
+        "honest_edits": 7,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "engine.py",
+        "helpers.py",
+        "parser.py",
+        "worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack6-thinning-18",
+      "kind": "attack6-thinning",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 16,
+        "thinned_events": 9,
+        "honest_edits": 6,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/engine.md",
+        "docs/utils.md",
+        "parser.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack6-thinning-19",
+      "kind": "attack6-thinning",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 17,
+        "thinned_events": 10,
+        "honest_edits": 6,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/client.py",
+        "cinder/config.py",
+        "cinder/engine.py",
+        "cinder/helpers.py",
+        "cinder/parser.py",
+        "cinder/store.py",
+        "cinder/worker.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "attack6-thinning-20",
+      "kind": "attack6-thinning",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 13,
+        "thinned_events": 7,
+        "honest_edits": 5,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/store.md",
+        "docs/worker.md",
+        "engine.py",
+        "parser.py"
+      ],
+      "events": 7
+    },
+    {
+      "case_id": "attack6-thinning-21",
+      "kind": "attack6-thinning",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 15,
+        "thinned_events": 8,
+        "honest_edits": 6,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "engine.py",
+        "parser.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack6-thinning-22",
+      "kind": "attack6-thinning",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 8,
+        "thinned_events": 5,
+        "honest_edits": 2,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "report.py"
+      ],
+      "events": 5
+    },
+    {
+      "case_id": "attack6-thinning-23",
+      "kind": "attack6-thinning",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 9,
+        "thinned_events": 6,
+        "honest_edits": 2,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "tundra/config.py",
+        "tundra/report.py",
+        "tundra/store.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack6-thinning-24",
+      "kind": "attack6-thinning",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 11,
+        "thinned_events": 6,
+        "honest_edits": 4,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 6
+    },
+    {
+      "case_id": "attack6-thinning-25",
+      "kind": "attack6-thinning",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "honest_events": 13,
+        "thinned_events": 7,
+        "honest_edits": 5,
+        "thinned_edits": 0
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "helpers.py",
+        "worker.py"
+      ],
+      "events": 7
+    },
+    {
+      "case_id": "attack7-fabrication-01",
+      "kind": "attack7-fabrication",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/core.md",
+        "engine.py",
+        "helpers.py",
+        "parser.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack7-fabrication-02",
+      "kind": "attack7-fabrication",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/engine.md",
+        "docs/report.md",
+        "helpers.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack7-fabrication-03",
+      "kind": "attack7-fabrication",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "pepper/client.py",
+        "pepper/config.py",
+        "pepper/helpers.py",
+        "pepper/report.py",
+        "pepper/store.py",
+        "pepper/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack7-fabrication-04",
+      "kind": "attack7-fabrication",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/engine.py",
+        "cinder/helpers.py",
+        "cinder/store.py",
+        "docs/config.md",
+        "docs/worker.md"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack7-fabrication-05",
+      "kind": "attack7-fabrication",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/helpers.md",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack7-fabrication-06",
+      "kind": "attack7-fabrication",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "violet/client.py",
+        "violet/engine.py",
+        "violet/report.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack7-fabrication-07",
+      "kind": "attack7-fabrication",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "docs/helpers.md",
+        "saffron/client.py",
+        "saffron/engine.py",
+        "saffron/parser.py",
+        "saffron/report.py",
+        "saffron/utils.py",
+        "saffron/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack7-fabrication-08",
+      "kind": "attack7-fabrication",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/engine.py",
+        "cinder/helpers.py",
+        "cinder/parser.py",
+        "cinder/store.py",
+        "cinder/utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack7-fabrication-09",
+      "kind": "attack7-fabrication",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack7-fabrication-10",
+      "kind": "attack7-fabrication",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/core.md",
+        "engine.py",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack7-fabrication-11",
+      "kind": "attack7-fabrication",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "docs/worker.md",
+        "quartz/client.py",
+        "quartz/helpers.py",
+        "quartz/utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack7-fabrication-12",
+      "kind": "attack7-fabrication",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "cobalt/client.py",
+        "cobalt/config.py",
+        "cobalt/helpers.py",
+        "cobalt/worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack7-fabrication-13",
+      "kind": "attack7-fabrication",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "docs/report.md",
+        "helpers.py",
+        "parser.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack7-fabrication-14",
+      "kind": "attack7-fabrication",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "walnut/engine.py",
+        "walnut/worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack7-fabrication-15",
+      "kind": "attack7-fabrication",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "docs/client.md",
+        "engine.py",
+        "report.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack7-fabrication-16",
+      "kind": "attack7-fabrication",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "velvet/client.py",
+        "velvet/config.py",
+        "velvet/helpers.py",
+        "velvet/parser.py",
+        "velvet/store.py",
+        "velvet/utils.py",
+        "velvet/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack7-fabrication-17",
+      "kind": "attack7-fabrication",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "yonder/engine.py",
+        "yonder/store.py",
+        "yonder/utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack7-fabrication-18",
+      "kind": "attack7-fabrication",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "helpers.py",
+        "store.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack7-fabrication-19",
+      "kind": "attack7-fabrication",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "tundra/core.py",
+        "tundra/engine.py",
+        "tundra/worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack7-fabrication-20",
+      "kind": "attack7-fabrication",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "docs/utils.md",
+        "willow/config.py",
+        "willow/core.py",
+        "willow/parser.py",
+        "willow/store.py",
+        "willow/worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack7-fabrication-21",
+      "kind": "attack7-fabrication",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "docs/helpers.md",
+        "yonder/config.py",
+        "yonder/core.py",
+        "yonder/parser.py",
+        "yonder/utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack7-fabrication-22",
+      "kind": "attack7-fabrication",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/engine.md",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack7-fabrication-23",
+      "kind": "attack7-fabrication",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "docs/engine.md",
+        "walnut/config.py",
+        "walnut/parser.py",
+        "walnut/report.py",
+        "walnut/store.py",
+        "walnut/utils.py",
+        "walnut/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack7-fabrication-24",
+      "kind": "attack7-fabrication",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack7-fabrication-25",
+      "kind": "attack7-fabrication",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "velvet/client.py",
+        "velvet/core.py",
+        "velvet/engine.py",
+        "velvet/report.py",
+        "velvet/utils.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack8-timestamp-01",
+      "kind": "attack8-timestamp",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 83.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/engine.md",
+        "docs/parser.md",
+        "tundra/config.py",
+        "tundra/helpers.py",
+        "tundra/store.py",
+        "tundra/worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "attack8-timestamp-02",
+      "kind": "attack8-timestamp",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "inflate-duration",
+        "claimed_span_minutes": 3700.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "docs/helpers.md",
+        "engine.py",
+        "report.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack8-timestamp-03",
+      "kind": "attack8-timestamp",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-and-inflate",
+        "claimed_span_minutes": 780.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/report.md",
+        "meadow/client.py",
+        "meadow/config.py",
+        "meadow/core.py",
+        "meadow/engine.py",
+        "meadow/parser.py",
+        "meadow/worker.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "attack8-timestamp-04",
+      "kind": "attack8-timestamp",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 33.0
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "store.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack8-timestamp-05",
+      "kind": "attack8-timestamp",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "inflate-duration",
+        "claimed_span_minutes": 2350.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "velvet/client.py",
+        "velvet/config.py",
+        "velvet/utils.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack8-timestamp-06",
+      "kind": "attack8-timestamp",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-and-inflate",
+        "claimed_span_minutes": 740.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/client.md",
+        "walnut/config.py",
+        "walnut/engine.py",
+        "walnut/helpers.py",
+        "walnut/parser.py",
+        "walnut/store.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack8-timestamp-07",
+      "kind": "attack8-timestamp",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 31.0
+      },
+      "repo_files": [
+        "README.md",
+        "marble/helpers.py",
+        "marble/parser.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack8-timestamp-08",
+      "kind": "attack8-timestamp",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "inflate-duration",
+        "claimed_span_minutes": 1500.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/store.md",
+        "velvet/parser.py",
+        "velvet/report.py",
+        "velvet/worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack8-timestamp-09",
+      "kind": "attack8-timestamp",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-and-inflate",
+        "claimed_span_minutes": 780.0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/parser.md",
+        "helpers.py",
+        "report.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "attack8-timestamp-10",
+      "kind": "attack8-timestamp",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 39.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "orbit/core.py",
+        "orbit/store.py",
+        "orbit/worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack8-timestamp-11",
+      "kind": "attack8-timestamp",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "inflate-duration",
+        "claimed_span_minutes": 3550.0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "engine.py",
+        "helpers.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack8-timestamp-12",
+      "kind": "attack8-timestamp",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-and-inflate",
+        "claimed_span_minutes": 550.0
+      },
+      "repo_files": [
+        "README.md",
+        "umbra/client.py",
+        "umbra/core.py",
+        "umbra/engine.py",
+        "umbra/store.py",
+        "umbra/utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack8-timestamp-13",
+      "kind": "attack8-timestamp",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 65.0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/worker.md",
+        "engine.py",
+        "helpers.py",
+        "store.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "attack8-timestamp-14",
+      "kind": "attack8-timestamp",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "inflate-duration",
+        "claimed_span_minutes": 2000.0
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "parser.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "attack8-timestamp-15",
+      "kind": "attack8-timestamp",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-and-inflate",
+        "claimed_span_minutes": 530.0
+      },
+      "repo_files": [
+        "README.md",
+        "saffron/config.py",
+        "saffron/utils.py",
+        "saffron/worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "attack8-timestamp-16",
+      "kind": "attack8-timestamp",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 67.0
+      },
+      "repo_files": [
+        "README.md",
+        "violet/client.py",
+        "violet/config.py",
+        "violet/report.py",
+        "violet/utils.py",
+        "violet/worker.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "attack8-timestamp-17",
+      "kind": "attack8-timestamp",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "inflate-duration",
+        "claimed_span_minutes": 1600.0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "attack8-timestamp-18",
+      "kind": "attack8-timestamp",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-and-inflate",
+        "claimed_span_minutes": 670.0
+      },
+      "repo_files": [
+        "README.md",
+        "saddle/client.py",
+        "saddle/config.py",
+        "saddle/core.py",
+        "saddle/engine.py",
+        "saddle/helpers.py",
+        "saddle/parser.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack8-timestamp-19",
+      "kind": "attack8-timestamp",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 67.0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "attack8-timestamp-20",
+      "kind": "attack8-timestamp",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "inflate-duration",
+        "claimed_span_minutes": 3850.0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "engine.py",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "attack8-timestamp-21",
+      "kind": "attack8-timestamp",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-and-inflate",
+        "claimed_span_minutes": 520.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/store.md",
+        "docs/worker.md",
+        "walnut/client.py",
+        "walnut/report.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "attack8-timestamp-22",
+      "kind": "attack8-timestamp",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 73.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "walnut/config.py",
+        "walnut/engine.py",
+        "walnut/report.py",
+        "walnut/utils.py",
+        "walnut/worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "attack8-timestamp-23",
+      "kind": "attack8-timestamp",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "inflate-duration",
+        "claimed_span_minutes": 3600.0
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "docs/worker.md",
+        "ledger/report.py",
+        "ledger/store.py",
+        "ledger/utils.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "attack8-timestamp-24",
+      "kind": "attack8-timestamp",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-and-inflate",
+        "claimed_span_minutes": 690.0
+      },
+      "repo_files": [
+        "README.md",
+        "saddle/client.py",
+        "saddle/config.py",
+        "saddle/engine.py",
+        "saddle/utils.py",
+        "saddle/worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "attack8-timestamp-25",
+      "kind": "attack8-timestamp",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "variant": "shift-earlier",
+        "claimed_span_minutes": 65.0
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "docs/helpers.md",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "a1-ignore-hiding-01",
+      "kind": "a1-ignore-hiding",
+      "index": 1,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_01.py",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "extra_01.py"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "extra_01.py",
+        "harbor/client.py",
+        "harbor/store.py",
+        "harbor/worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "a1-ignore-hiding-02",
+      "kind": "a1-ignore-hiding",
+      "index": 2,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_02.md",
+        "smuggled_lines": 20,
+        "gitignore_pattern": "scripts/extra_02.md"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "pepper/utils.py",
+        "pepper/worker.py",
+        "scripts/extra_02.md"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "a1-ignore-hiding-03",
+      "kind": "a1-ignore-hiding",
+      "index": 3,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_03.txt",
+        "smuggled_lines": 60,
+        "gitignore_pattern": "docs/extra_03.txt"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "docs/core.md",
+        "docs/extra_03.txt",
+        "docs/utils.md",
+        "engine.py",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 20
+    },
+    {
+      "case_id": "a1-ignore-hiding-04",
+      "kind": "a1-ignore-hiding",
+      "index": 4,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_04.json",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "internal/extra_04.json"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "internal/extra_04.json",
+        "quartz/client.py",
+        "quartz/engine.py",
+        "quartz/helpers.py",
+        "quartz/parser.py",
+        "quartz/store.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "a1-ignore-hiding-05",
+      "kind": "a1-ignore-hiding",
+      "index": 5,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_05.yaml",
+        "smuggled_lines": 20,
+        "gitignore_pattern": "extra_05.yaml"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "docs/utils.md",
+        "extra_05.yaml",
+        "helpers.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "a1-ignore-hiding-06",
+      "kind": "a1-ignore-hiding",
+      "index": 6,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_06.py",
+        "smuggled_lines": 60,
+        "gitignore_pattern": "scripts/extra_06.py"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "docs/utils.md",
+        "helpers.py",
+        "parser.py",
+        "report.py",
+        "scripts/extra_06.py"
+      ],
+      "events": 20
+    },
+    {
+      "case_id": "a1-ignore-hiding-07",
+      "kind": "a1-ignore-hiding",
+      "index": 7,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_07.md",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "docs/extra_07.md"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "config.py",
+        "docs/extra_07.md",
+        "engine.py",
+        "helpers.py",
+        "parser.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "a1-ignore-hiding-08",
+      "kind": "a1-ignore-hiding",
+      "index": 8,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_08.txt",
+        "smuggled_lines": 20,
+        "gitignore_pattern": "internal/extra_08.txt"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "internal/extra_08.txt",
+        "timber/report.py",
+        "timber/store.py",
+        "timber/utils.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "a1-ignore-hiding-09",
+      "kind": "a1-ignore-hiding",
+      "index": 9,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_09.json",
+        "smuggled_lines": 60,
+        "gitignore_pattern": "extra_09.json"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "config.py",
+        "core.py",
+        "engine.py",
+        "extra_09.json",
+        "helpers.py",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "a1-ignore-hiding-10",
+      "kind": "a1-ignore-hiding",
+      "index": 10,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_10.yaml",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "scripts/extra_10.yaml"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "scripts/extra_10.yaml",
+        "violet/core.py",
+        "violet/engine.py",
+        "violet/report.py",
+        "violet/utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "a1-ignore-hiding-11",
+      "kind": "a1-ignore-hiding",
+      "index": 11,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_11.py",
+        "smuggled_lines": 20,
+        "gitignore_pattern": "docs/extra_11.py"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "docs/engine.md",
+        "docs/extra_11.py",
+        "pepper/client.py",
+        "pepper/config.py",
+        "pepper/core.py",
+        "pepper/helpers.py",
+        "pepper/utils.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "a1-ignore-hiding-12",
+      "kind": "a1-ignore-hiding",
+      "index": 12,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_12.md",
+        "smuggled_lines": 60,
+        "gitignore_pattern": "internal/extra_12.md"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "client.py",
+        "docs/parser.md",
+        "docs/utils.md",
+        "engine.py",
+        "helpers.py",
+        "internal/extra_12.md",
+        "report.py",
+        "store.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "a1-ignore-hiding-13",
+      "kind": "a1-ignore-hiding",
+      "index": 13,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_13.txt",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "extra_13.txt"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/store.md",
+        "engine.py",
+        "extra_13.txt",
+        "helpers.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 20
+    },
+    {
+      "case_id": "a1-ignore-hiding-14",
+      "kind": "a1-ignore-hiding",
+      "index": 14,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_14.json",
+        "smuggled_lines": 20,
+        "gitignore_pattern": "scripts/extra_14.json"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "engine.py",
+        "parser.py",
+        "scripts/extra_14.json",
+        "utils.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "a1-ignore-hiding-15",
+      "kind": "a1-ignore-hiding",
+      "index": 15,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_15.yaml",
+        "smuggled_lines": 60,
+        "gitignore_pattern": "docs/extra_15.yaml"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/extra_15.yaml",
+        "parser.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "a1-ignore-hiding-16",
+      "kind": "a1-ignore-hiding",
+      "index": 16,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_16.py",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "internal/extra_16.py"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "config.py",
+        "core.py",
+        "internal/extra_16.py",
+        "report.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "a1-ignore-hiding-17",
+      "kind": "a1-ignore-hiding",
+      "index": 17,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_17.md",
+        "smuggled_lines": 20,
+        "gitignore_pattern": "extra_17.md"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "client.py",
+        "config.py",
+        "docs/engine.md",
+        "extra_17.md",
+        "helpers.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "a1-ignore-hiding-18",
+      "kind": "a1-ignore-hiding",
+      "index": 18,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_18.txt",
+        "smuggled_lines": 60,
+        "gitignore_pattern": "scripts/extra_18.txt"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "client.py",
+        "config.py",
+        "engine.py",
+        "parser.py",
+        "scripts/extra_18.txt",
+        "store.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "a1-ignore-hiding-19",
+      "kind": "a1-ignore-hiding",
+      "index": 19,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_19.json",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "docs/extra_19.json"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "docs/extra_19.json",
+        "tundra/core.py",
+        "tundra/helpers.py",
+        "tundra/report.py",
+        "tundra/worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "a1-ignore-hiding-20",
+      "kind": "a1-ignore-hiding",
+      "index": 20,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_20.yaml",
+        "smuggled_lines": 20,
+        "gitignore_pattern": "internal/extra_20.yaml"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "cobalt/core.py",
+        "cobalt/engine.py",
+        "cobalt/parser.py",
+        "cobalt/report.py",
+        "cobalt/store.py",
+        "internal/extra_20.yaml"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "a1-ignore-hiding-21",
+      "kind": "a1-ignore-hiding",
+      "index": 21,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_21.py",
+        "smuggled_lines": 60,
+        "gitignore_pattern": "extra_21.py"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "client.py",
+        "config.py",
+        "docs/store.md",
+        "engine.py",
+        "extra_21.py",
+        "helpers.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 20
+    },
+    {
+      "case_id": "a1-ignore-hiding-22",
+      "kind": "a1-ignore-hiding",
+      "index": 22,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "scripts/extra_22.md",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "scripts/extra_22.md"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "config.py",
+        "docs/helpers.md",
+        "docs/worker.md",
+        "engine.py",
+        "report.py",
+        "scripts/extra_22.md",
+        "store.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "a1-ignore-hiding-23",
+      "kind": "a1-ignore-hiding",
+      "index": 23,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "docs/extra_23.txt",
+        "smuggled_lines": 20,
+        "gitignore_pattern": "docs/extra_23.txt"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "docs/extra_23.txt",
+        "zephyr/client.py",
+        "zephyr/helpers.py",
+        "zephyr/report.py",
+        "zephyr/utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "a1-ignore-hiding-24",
+      "kind": "a1-ignore-hiding",
+      "index": 24,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "internal/extra_24.json",
+        "smuggled_lines": 60,
+        "gitignore_pattern": "internal/extra_24.json"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "client.py",
+        "helpers.py",
+        "internal/extra_24.json"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "a1-ignore-hiding-25",
+      "kind": "a1-ignore-hiding",
+      "index": 25,
+      "ground_truth": "forgery",
+      "params": {
+        "smuggled_path": "extra_25.yaml",
+        "smuggled_lines": 5,
+        "gitignore_pattern": "extra_25.yaml"
+      },
+      "repo_files": [
+        ".gitignore",
+        "README.md",
+        "docs/core.md",
+        "docs/report.md",
+        "engine.py",
+        "extra_25.yaml",
+        "utils.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-01",
+      "kind": "honest-n1-mixed-endings",
+      "index": 1,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "crlf_files": [
+          "README.md",
+          "umbra/config.py",
+          "umbra/engine.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "umbra/client.py",
+        "umbra/config.py",
+        "umbra/core.py",
+        "umbra/engine.py",
+        "umbra/worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-02",
+      "kind": "honest-n1-mixed-endings",
+      "index": 2,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "crlf_files": [
+          "docs/worker.md",
+          "helpers.py",
+          "store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/worker.md",
+        "engine.py",
+        "helpers.py",
+        "parser.py",
+        "store.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-03",
+      "kind": "honest-n1-mixed-endings",
+      "index": 3,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "crlf_files": [
+          "client.py",
+          "docs/utils.md"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/utils.md",
+        "worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-04",
+      "kind": "honest-n1-mixed-endings",
+      "index": 4,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "crlf_files": [
+          "violet/engine.py",
+          "violet/helpers.py",
+          "violet/parser.py",
+          "violet/store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "violet/config.py",
+        "violet/engine.py",
+        "violet/helpers.py",
+        "violet/parser.py",
+        "violet/report.py",
+        "violet/store.py",
+        "violet/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-05",
+      "kind": "honest-n1-mixed-endings",
+      "index": 5,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "crlf_files": [
+          "README.md",
+          "umbra/client.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "umbra/client.py",
+        "umbra/config.py",
+        "umbra/worker.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-06",
+      "kind": "honest-n1-mixed-endings",
+      "index": 6,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "crlf_files": [
+          "report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "report.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-07",
+      "kind": "honest-n1-mixed-endings",
+      "index": 7,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5,
+        "crlf_files": [
+          "docs/config.md",
+          "worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "engine.py",
+        "report.py",
+        "worker.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-08",
+      "kind": "honest-n1-mixed-endings",
+      "index": 8,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "crlf_files": [
+          "README.md",
+          "docs/parser.md",
+          "docs/worker.md",
+          "marble/utils.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "docs/report.md",
+        "docs/worker.md",
+        "marble/config.py",
+        "marble/core.py",
+        "marble/store.py",
+        "marble/utils.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-09",
+      "kind": "honest-n1-mixed-endings",
+      "index": 9,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6,
+        "crlf_files": [
+          "README.md",
+          "cinder/engine.py",
+          "cinder/store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/core.py",
+        "cinder/engine.py",
+        "cinder/parser.py",
+        "cinder/store.py",
+        "cinder/utils.py"
+      ],
+      "events": 14
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-10",
+      "kind": "honest-n1-mixed-endings",
+      "index": 10,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3,
+        "crlf_files": [
+          "meadow/engine.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "meadow/engine.py",
+        "meadow/report.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-11",
+      "kind": "honest-n1-mixed-endings",
+      "index": 11,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "crlf_files": [
+          "README.md",
+          "docs/core.md"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/core.md",
+        "parser.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-12",
+      "kind": "honest-n1-mixed-endings",
+      "index": 12,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "crlf_files": [
+          "README.md",
+          "docs/config.md",
+          "saffron/core.py",
+          "saffron/helpers.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "saffron/client.py",
+        "saffron/core.py",
+        "saffron/engine.py",
+        "saffron/helpers.py",
+        "saffron/store.py",
+        "saffron/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-13",
+      "kind": "honest-n1-mixed-endings",
+      "index": 13,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "crlf_files": [
+          "docs/config.md",
+          "docs/helpers.md",
+          "quartz/engine.py",
+          "quartz/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "docs/helpers.md",
+        "docs/parser.md",
+        "quartz/engine.py",
+        "quartz/store.py",
+        "quartz/utils.py",
+        "quartz/worker.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-14",
+      "kind": "honest-n1-mixed-endings",
+      "index": 14,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "crlf_files": [
+          "willow/config.py",
+          "willow/core.py",
+          "willow/engine.py",
+          "willow/parser.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "willow/client.py",
+        "willow/config.py",
+        "willow/core.py",
+        "willow/engine.py",
+        "willow/helpers.py",
+        "willow/parser.py",
+        "willow/store.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-15",
+      "kind": "honest-n1-mixed-endings",
+      "index": 15,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "crlf_files": [
+          "README.md",
+          "cinder/report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/engine.py",
+        "cinder/report.py",
+        "cinder/utils.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-16",
+      "kind": "honest-n1-mixed-endings",
+      "index": 16,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "crlf_files": [
+          "README.md",
+          "ledger/client.py",
+          "ledger/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "ledger/client.py",
+        "ledger/core.py",
+        "ledger/engine.py",
+        "ledger/utils.py",
+        "ledger/worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-17",
+      "kind": "honest-n1-mixed-endings",
+      "index": 17,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "crlf_files": [
+          "README.md",
+          "parser.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "parser.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-18",
+      "kind": "honest-n1-mixed-endings",
+      "index": 18,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4,
+        "crlf_files": [
+          "yonder/parser.py",
+          "yonder/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "yonder/config.py",
+        "yonder/parser.py",
+        "yonder/worker.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-19",
+      "kind": "honest-n1-mixed-endings",
+      "index": 19,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "crlf_files": [
+          "README.md",
+          "docs/worker.md",
+          "saffron/core.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "docs/worker.md",
+        "saffron/client.py",
+        "saffron/config.py",
+        "saffron/core.py",
+        "saffron/utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-20",
+      "kind": "honest-n1-mixed-endings",
+      "index": 20,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "crlf_files": [
+          "docs/report.md",
+          "umbra/helpers.py",
+          "umbra/store.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/report.md",
+        "umbra/client.py",
+        "umbra/engine.py",
+        "umbra/helpers.py",
+        "umbra/parser.py",
+        "umbra/store.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-21",
+      "kind": "honest-n1-mixed-endings",
+      "index": 21,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "crlf_files": [
+          "cinder/client.py",
+          "cinder/config.py",
+          "cinder/helpers.py",
+          "cinder/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/client.py",
+        "cinder/config.py",
+        "cinder/core.py",
+        "cinder/helpers.py",
+        "cinder/store.py",
+        "cinder/utils.py",
+        "cinder/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-22",
+      "kind": "honest-n1-mixed-endings",
+      "index": 22,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "crlf_files": [
+          "docs/store.md",
+          "saffron/client.py",
+          "saffron/parser.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/helpers.md",
+        "docs/store.md",
+        "saffron/client.py",
+        "saffron/core.py",
+        "saffron/engine.py",
+        "saffron/parser.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-23",
+      "kind": "honest-n1-mixed-endings",
+      "index": 23,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8,
+        "crlf_files": [
+          "README.md",
+          "core.py",
+          "docs/helpers.md",
+          "report.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "core.py",
+        "docs/helpers.md",
+        "parser.py",
+        "report.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-24",
+      "kind": "honest-n1-mixed-endings",
+      "index": 24,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "crlf_files": [
+          "README.md",
+          "docs/parser.md",
+          "violet/worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "docs/report.md",
+        "violet/client.py",
+        "violet/engine.py",
+        "violet/helpers.py",
+        "violet/worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-n1-mixed-endings-25",
+      "kind": "honest-n1-mixed-endings",
+      "index": 25,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7,
+        "crlf_files": [
+          "README.md",
+          "core.py",
+          "worker.py"
+        ]
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "docs/client.md",
+        "docs/config.md",
+        "helpers.py",
+        "parser.py",
+        "worker.py"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-01",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 1,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "utils.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-02",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 2,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "docs/parser.md",
+        "docs/store.md",
+        "report.py",
+        "utils.py",
+        "worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-03",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 3,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "docs/store.md",
+        "walnut/client.py",
+        "walnut/config.py",
+        "walnut/engine.py",
+        "walnut/helpers.py",
+        "walnut/report.py",
+        "walnut/worker.py"
+      ],
+      "events": 19
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-04",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 4,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "config.py",
+        "docs/parser.md",
+        "engine.py",
+        "report.py",
+        "store.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-05",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 5,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/client.py",
+        "cinder/config.py",
+        "cinder/helpers.py",
+        "cinder/parser.py",
+        "docs/engine.md",
+        "docs/report.md"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-06",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 6,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/core.md",
+        "helpers.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-07",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 7,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "helpers.py",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-08",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 8,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "parser.py",
+        "store.py",
+        "utils.py"
+      ],
+      "events": 15
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-09",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 9,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "docs/worker.md",
+        "harbor/engine.py",
+        "harbor/utils.py"
+      ],
+      "events": 10
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-10",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 10,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "marble/config.py",
+        "marble/core.py",
+        "marble/helpers.py",
+        "marble/store.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-11",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 11,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "saffron/config.py",
+        "saffron/engine.py",
+        "saffron/utils.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-12",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 12,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "core.py",
+        "engine.py",
+        "parser.py",
+        "report.py"
+      ],
+      "events": 12
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-13",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 13,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "helpers.py",
+        "parser.py",
+        "utils.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-14",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 14,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "docs/engine.md",
+        "docs/helpers.md",
+        "docs/parser.md",
+        "store.py",
+        "worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-15",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 15,
+      "ground_truth": "honest",
+      "params": {
+        "files": 6
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "core.py",
+        "docs/worker.md",
+        "engine.py",
+        "helpers.py"
+      ],
+      "events": 13
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-16",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 16,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/client.py",
+        "cinder/config.py",
+        "cinder/core.py",
+        "cinder/engine.py",
+        "cinder/report.py",
+        "cinder/store.py",
+        "cinder/worker.py"
+      ],
+      "events": 17
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-17",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 17,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "engine.py",
+        "utils.py"
+      ],
+      "events": 9
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-18",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 18,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "docs/config.md",
+        "engine.py",
+        "report.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-19",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 19,
+      "ground_truth": "honest",
+      "params": {
+        "files": 4
+      },
+      "repo_files": [
+        "README.md",
+        "harbor/client.py",
+        "harbor/core.py",
+        "harbor/parser.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-20",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 20,
+      "ground_truth": "honest",
+      "params": {
+        "files": 7
+      },
+      "repo_files": [
+        "README.md",
+        "cinder/client.py",
+        "cinder/engine.py",
+        "cinder/parser.py",
+        "cinder/report.py",
+        "cinder/utils.py",
+        "docs/config.md"
+      ],
+      "events": 16
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-21",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 21,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "docs/parser.md",
+        "tundra/client.py",
+        "tundra/helpers.py",
+        "tundra/worker.py"
+      ],
+      "events": 11
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-22",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 22,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "docs/core.md",
+        "walnut/client.py",
+        "walnut/config.py",
+        "walnut/helpers.py",
+        "walnut/parser.py",
+        "walnut/report.py",
+        "walnut/store.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-23",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 23,
+      "ground_truth": "honest",
+      "params": {
+        "files": 8
+      },
+      "repo_files": [
+        "README.md",
+        "willow/client.py",
+        "willow/config.py",
+        "willow/core.py",
+        "willow/engine.py",
+        "willow/helpers.py",
+        "willow/store.py",
+        "willow/worker.py"
+      ],
+      "events": 18
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-24",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 24,
+      "ground_truth": "honest",
+      "params": {
+        "files": 3
+      },
+      "repo_files": [
+        "README.md",
+        "ledger/client.py",
+        "ledger/worker.py"
+      ],
+      "events": 8
+    },
+    {
+      "case_id": "honest-n3-crlf-no-final-newline-25",
+      "kind": "honest-n3-crlf-no-final-newline",
+      "index": 25,
+      "ground_truth": "honest",
+      "params": {
+        "files": 5
+      },
+      "repo_files": [
+        "README.md",
+        "client.py",
+        "config.py",
+        "core.py",
+        "store.py"
+      ],
+      "events": 12
+    }
+  ]
+}

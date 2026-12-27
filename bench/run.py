@@ -95,6 +95,13 @@ def run_case(case: dict, cases_dir: Path, cmd: list[str],
             "external_lines": sum(f["external"] for f in report["files"]),
             "unknown_lines": sum(f["unknown"] for f in report["files"]),
             "unexplained_files": checks["coverage"]["unexplained"],
+            "excluded_by_ignore": checks["coverage"].get(
+                "excluded_by_ignore", []),
+            "gitignore_unsupported": checks["coverage"].get(
+                "gitignore_unsupported", []),
+            "crlf_normalized_lines": repro.get("crlf_normalized_lines", 0),
+            "final_newline_tolerated_files": checks["revised"].get(
+                "final_newline_tolerated_files", []),
             "revised_files": checks["revised"]["files"],
             "check_statuses": {name: c.get("status")
                                for name, c in checks.items()},

@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from .events import Event, hash_line
+from .events import Event, hash_line, normalize_line
 
 
 def to_relpath(raw: str, repo_name: str) -> str | None:
@@ -55,6 +55,7 @@ class ReplayResult:
     ts_max: datetime | None = None
 
     def classify(self, line: str) -> str:
+        line = normalize_line(line)
         cls = self.first_seen.get(line)
         if cls is not None:
             return cls
@@ -76,7 +77,7 @@ def replay(events: list[Event], repo_name: str) -> ReplayResult:
         # "external".  The text and hash maps are consulted together so a
         # hash sighting that came first beats a later text sighting.
         for cls, text in ev.visible_texts():
-            for line in text.split("\n"):
+            for line in (normalize_line(ln) for ln in text.split("\n")):
                 if line in result.first_seen:
                     continue
                 h = hash_line(line)

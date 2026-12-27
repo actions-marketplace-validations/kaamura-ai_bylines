@@ -20,7 +20,7 @@ import json
 from pathlib import Path
 
 from .chain import chain_sidecar, write_chain
-from .events import Event, hash_line
+from .events import Event, hash_line, normalize_line
 
 
 def event_to_record(ev: Event) -> dict:
@@ -44,7 +44,7 @@ def event_to_record(ev: Event) -> dict:
             seen: list[str] = []
             known: set[str] = set()
             for line in (ev.text or "").split("\n"):
-                h = hash_line(line)
+                h = hash_line(normalize_line(line))
                 if h not in known:
                     known.add(h)
                     seen.append(h)

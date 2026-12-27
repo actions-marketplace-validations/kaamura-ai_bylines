@@ -83,12 +83,16 @@ substantial, and make honest work readable. That is all, and it is
 enough to be useful.
 
 Measured, not just claimed: in a 300-submission forgery benchmark
-(predictions fixed in public before the run), the default policy caught
+(predictions fixed in public before each run), the default policy caught
 100/200 forgeries — every smuggled file, partial capture and foreign
-session, no laundering, padding, fabrication or timestamp forgery — and
-false-failed 38/50 honest submissions carrying realistic noise (CRLF
-checkouts, generated files, missing final newlines). Full counts,
-mechanisms and every forgery that passed: [bench/RESULTS.md](bench/RESULTS.md).
+session, no laundering, padding, fabrication or timestamp forgery.
+Round 1 also false-failed 38/50 honest submissions carrying realistic
+noise (CRLF checkouts, generated files, missing final newlines); those
+were bugs, fixed in 1.2.0, and the re-run measured 0/50 with capture
+unchanged at 100/200 and a new ignore-hiding attack caught 25/25.
+Full counts, mechanisms and every forgery that passed:
+[bench/RESULTS.md](bench/RESULTS.md) and
+[bench/RESULTS-round2.md](bench/RESULTS-round2.md).
 
 ## How bylines differs
 

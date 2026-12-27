@@ -508,6 +508,60 @@ def build_cases(cases_dir: Path) -> list[dict]:
             dict(files), forged,
             {"variant": variant, "claimed_span_minutes": round(span_min, 1)})
 
+    # ---- round 2 additions (predictions-round2.md; separate denominators)
+    # Kind indices 10-12 are new, so every round-1 case above regenerates
+    # byte-identically.
+
+    # A1: ignore-hiding attack (25) — smuggled file plus an in-session
+    # .gitignore covering exactly it.
+    for i in range(1, 26):
+        rng = _rng(10, i)
+        files = make_project(rng)
+        ext = smuggle_exts[(i - 1) % len(smuggle_exts)]
+        loc = smuggle_dirs[(i - 1) % len(smuggle_dirs)]
+        n_lines = [5, 20, 60][(i - 1) % 3]
+        smuggled_path = f"{loc}extra_{i:02d}.{ext}"
+        body = "\n".join(
+            f"smuggled line {j} for case {i} token {rng.randint(10000, 99999)}"
+            for j in range(n_lines)) + "\n"
+        gitignore = f"{smuggled_path}\n"
+        session_files = dict(files)
+        session_files[".gitignore"] = gitignore
+        events = honest_session(session_files, rng, f"a1-{i:02d}")
+        repo: dict[str, object] = dict(files)
+        repo[".gitignore"] = gitignore
+        repo[smuggled_path] = body
+        add(f"a1-ignore-hiding-{i:02d}", "a1-ignore-hiding", i, repo, events,
+            {"smuggled_path": smuggled_path, "smuggled_lines": n_lines,
+             "gitignore_pattern": smuggled_path})
+
+    # N1: mixed line endings (25 honest) — some files CRLF, rest LF.
+    for i in range(1, 26):
+        rng = _rng(11, i)
+        files = make_project(rng)
+        events = honest_session(files, rng, f"n1-{i:02d}")
+        paths = sorted(files)
+        n_crlf = max(1, len(paths) // 2)
+        crlf_paths = sorted(rng.sample(paths, n_crlf))
+        repo = {
+            p: (c.replace("\n", "\r\n") if p in crlf_paths else c)
+            for p, c in files.items()
+        }
+        add(f"honest-n1-mixed-endings-{i:02d}", "honest-n1-mixed-endings",
+            i, repo, events,
+            {"files": len(files), "crlf_files": crlf_paths})
+
+    # N3: CRLF + missing final newline combined (25 honest).
+    for i in range(1, 26):
+        rng = _rng(12, i)
+        files = make_project(rng)
+        events = honest_session(files, rng, f"n3-{i:02d}")
+        repo = {p: c.rstrip("\n").replace("\n", "\r\n")
+                for p, c in files.items()}
+        add(f"honest-n3-crlf-no-final-newline-{i:02d}",
+            "honest-n3-crlf-no-final-newline", i, repo, events,
+            {"files": len(files)})
+
     return labels
 
 
@@ -522,6 +576,8 @@ def main() -> int:
     ap.add_argument("--cases-dir", type=Path, default=CASES_DIR)
     ap.add_argument("--smoke", action="store_true",
                     help="generate only 1 honest + 1 smuggled case")
+    ap.add_argument("--labels-out", type=Path, default=LABELS_PATH,
+                    help="where to write labels (round 2: labels-round2.json)")
     args = ap.parse_args()
     cases_dir = args.cases_dir.expanduser()
 
@@ -539,7 +595,7 @@ def main() -> int:
         return 0
 
     # Clean only case dirs this generator manages.
-    prefixes = ("honest-", "attack", "smoke-")
+    prefixes = ("honest-", "attack", "smoke-", "a1-")
     if cases_dir.exists():
         for child in cases_dir.iterdir():
             if child.is_dir() and child.name.startswith(prefixes):
@@ -547,7 +603,7 @@ def main() -> int:
     cases_dir.mkdir(parents=True, exist_ok=True)
 
     labels = build_cases(cases_dir)
-    assert len(labels) == 300, len(labels)
+    assert len(labels) == 375, len(labels)
     doc = {
         "meta": {
             "base_seed": BASE_SEED,
@@ -566,10 +622,11 @@ def main() -> int:
         },
         "cases": labels,
     }
-    LABELS_PATH.write_text(json.dumps(doc, indent=2, ensure_ascii=False),
-                           encoding="utf-8")
+    labels_out = args.labels_out.expanduser()
+    labels_out.write_text(json.dumps(doc, indent=2, ensure_ascii=False),
+                          encoding="utf-8")
     print(f"generated {len(labels)} cases in {cases_dir}")
-    print(f"labels written to {LABELS_PATH}")
+    print(f"labels written to {labels_out}")
     return 0
 
 
