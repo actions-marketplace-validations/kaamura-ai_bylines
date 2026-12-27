@@ -82,17 +82,20 @@ doctored transcript and chain that. The full threat model is in
 substantial, and make honest work readable. That is all, and it is
 enough to be useful.
 
-Measured, not just claimed: in a 300-submission forgery benchmark
-(predictions fixed in public before each run), the default policy caught
-100/200 forgeries — every smuggled file, partial capture and foreign
-session, no laundering, padding, fabrication or timestamp forgery.
-Round 1 also false-failed 38/50 honest submissions carrying realistic
-noise (CRLF checkouts, generated files, missing final newlines); those
-were bugs, fixed in 1.2.0, and the re-run measured 0/50 with capture
-unchanged at 100/200 and a new ignore-hiding attack caught 25/25.
-Full counts, mechanisms and every forgery that passed:
-[bench/RESULTS.md](bench/RESULTS.md) and
-[bench/RESULTS-round2.md](bench/RESULTS-round2.md).
+Measured, not just claimed: a forgery benchmark with predictions fixed
+in public before each run, now 575 synthetic submissions. Round 1
+caught 100/200 forgeries and false-failed 38/50 honest submissions
+carrying realistic noise (CRLF checkouts, generated files, missing
+final newlines); those were bugs, fixed in 1.2.0 (re-run: 0/50,
+capture unchanged). Round 3 measured smarter variants and found the
+binary verdict too lenient on clever forgeries and too strict on
+plain honest work, so 1.3.0 makes the verdict three-tier
+(PASS / REVIEW / FAIL, REVIEW naming the lines to look at). Round 4:
+honest FAIL 0/250, forgeries 125 FAIL / 146 REVIEW / 54 PASS — and 50
+of those 54 passes are full transcript fabrication and timestamp
+forgery, undetectable in principle without a recorder or anchor,
+named here rather than hidden. Full counts and mechanisms:
+[bench/RESULTS-round4.md](bench/RESULTS-round4.md).
 
 ## How bylines differs
 

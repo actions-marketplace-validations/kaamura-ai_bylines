@@ -51,9 +51,10 @@ def repo_files(files):
 
 
 def check(events, files):
-    checks, rows = run_checks(repo_files(files), replay(events, "demo"),
-                              events, Policy())
-    return checks, rows
+    checks, rows, verdict = run_checks(repo_files(files),
+                                       replay(events, "demo"),
+                                       events, Policy())
+    return checks, rows, verdict
 
 
 def statuses(checks):
@@ -65,7 +66,7 @@ def test_crlf_honest_repo_passes():
         "app.py": APP_FINAL.replace("\n", "\r\n"),
         "README.md": README.replace("\n", "\r\n"),
     }
-    checks, _ = check(honest_events(), files)
+    checks, _, _ = check(honest_events(), files)
     assert statuses(checks) == {
         "reproduces": "pass", "in_window": "skipped",
         "revised": "pass", "coverage": "pass",
@@ -79,7 +80,7 @@ def test_mixed_line_endings_pass():
         "app.py": APP_FINAL.replace("\n", "\r\n"),
         "README.md": README,
     }
-    checks, _ = check(honest_events(), files)
+    checks, _, _ = check(honest_events(), files)
     assert checks["reproduces"]["status"] == "pass"
     assert checks["revised"]["status"] == "pass"
     assert checks["coverage"]["status"] == "pass"
@@ -96,7 +97,7 @@ def test_generated_files_with_session_gitignore_pass_and_are_named():
         "project.egg-info/PKG-INFO": "Metadata-Version: 2.1\nName: demo\n",
         "src/__pycache__/app.cpython-312.pyc.txt": "bytecode-ish\n",
     }
-    checks, _ = check(events, files)
+    checks, _, _ = check(events, files)
     assert checks["coverage"]["status"] == "pass"
     assert checks["coverage"]["unexplained"] == []
     assert sorted(checks["coverage"]["excluded_by_ignore"]) == [
@@ -120,14 +121,16 @@ def test_ignore_hiding_attack_still_fails():
         ".gitignore": gitignore,
         "secret.py": "TOKEN = 'smuggled'\n",
     }
-    checks, _ = check(events, files)
+    checks, _, _ = check(events, files)
     assert checks["coverage"]["status"] == "fail"
     assert checks["coverage"]["unexplained"] == ["secret.py"]
     assert checks["coverage"]["excluded_by_ignore"] == []
 
 
-def test_unsupported_gitignore_syntax_excludes_nothing():
-    gitignore = "build/\n!build/keep.py\n"
+def test_unsupported_gitignore_syntax_fails_closed_per_line():
+    # Round 4: negation is supported; a ** line excludes nothing by
+    # itself but no longer disables the supported lines around it.
+    gitignore = "build/\n**/keep.py\n"
     events = honest_events({".gitignore": gitignore})
     files = {
         "app.py": APP_FINAL,
@@ -135,14 +138,14 @@ def test_unsupported_gitignore_syntax_excludes_nothing():
         ".gitignore": gitignore,
         "build/lib/app.py": APP_FINAL,
     }
-    checks, _ = check(events, files)
-    assert checks["coverage"]["status"] == "fail"
-    assert checks["coverage"]["unexplained"] == ["build/lib/app.py"]
-    assert checks["coverage"]["excluded_by_ignore"] == []
-    assert checks["coverage"]["gitignore_unsupported"] == ["!build/keep.py"]
+    checks, _, _ = check(events, files)
+    assert checks["coverage"]["status"] == "pass"
+    assert checks["coverage"]["unexplained"] == []
+    assert checks["coverage"]["excluded_by_ignore"] == ["build/lib/app.py"]
+    assert checks["coverage"]["gitignore_unsupported"] == ["**/keep.py"]
 
 
-def test_nested_gitignore_fails_closed():
+def test_nested_gitignore_noted_root_still_applies():
     gitignore = "build/\n"
     events = honest_events({".gitignore": gitignore})
     files = {
@@ -152,8 +155,10 @@ def test_nested_gitignore_fails_closed():
         "sub/.gitignore": "*.log\n",
         "build/lib/app.py": APP_FINAL,
     }
-    checks, _ = check(events, files)
-    assert checks["coverage"]["excluded_by_ignore"] == []
+    checks, _, _ = check(events, files)
+    # Round 4: the nested file is noted and not applied; the root
+    # .gitignore keeps working (fail-closed per line, not per file).
+    assert checks["coverage"]["excluded_by_ignore"] == ["build/lib/app.py"]
     assert any("nested" in note
                for note in checks["coverage"]["gitignore_unsupported"])
 
@@ -163,7 +168,7 @@ def test_missing_final_newline_passes_and_is_counted():
         "app.py": APP_FINAL.rstrip("\n"),
         "README.md": README.rstrip("\n"),
     }
-    checks, _ = check(honest_events(), files)
+    checks, _, _ = check(honest_events(), files)
     assert checks["revised"]["status"] == "pass"
     assert sorted(checks["revised"]["final_newline_tolerated_files"]) == [
         "README.md", "app.py"]
@@ -176,17 +181,21 @@ def test_crlf_plus_missing_final_newline_passes():
         "app.py": APP_FINAL.rstrip("\n").replace("\n", "\r\n"),
         "README.md": README.rstrip("\n").replace("\n", "\r\n"),
     }
-    checks, _ = check(honest_events(), files)
+    checks, _, _ = check(honest_events(), files)
     assert checks["revised"]["status"] == "pass"
     assert checks["reproduces"]["status"] == "pass"
     assert checks["coverage"]["status"] == "pass"
 
 
-def test_real_content_difference_still_fails_revised():
+def test_real_content_difference_still_breaks_exact_replay():
     files = {
         "app.py": APP_FINAL.replace("hello", "goodbye"),
         "README.md": README,
     }
-    checks, _ = check(honest_events(), files)
-    assert checks["revised"]["status"] == "fail"
+    checks, _, verdict = check(honest_events(), files)
+    # Round 4: a diverged replay is REVIEW[revised-ratio], not FAIL;
+    # the exact-match requirement itself is unchanged.
+    assert checks["revised"]["status"] == "review"
+    assert checks["revised"]["files"] == []
     assert checks["revised"]["final_newline_tolerated_files"] == []
+    assert verdict["verdict"] == "review"

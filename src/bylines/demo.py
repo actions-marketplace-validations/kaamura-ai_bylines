@@ -68,10 +68,11 @@ def _events() -> list[Event]:
 
 def _verify(repo: Path, events: list[Event]) -> dict:
     result = replay(events, repo.name)
-    checks, rows = run_checks(load_repo_files(repo), result, events, Policy())
-    verdict = ("fail" if any(c.get("status") == "fail"
-                             for c in checks.values()) else "pass")
-    return {"verdict": verdict, "checks": checks, "files": rows}
+    checks, rows, verdict_info = run_checks(
+        load_repo_files(repo), result, events, Policy())
+    return {"verdict": verdict_info["verdict"],
+            "verdict_reasons": verdict_info["reasons"],
+            "checks": checks, "files": rows}
 
 
 def cmd_demo(args) -> int:  # noqa: ARG001 - argparse namespace, unused

@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from .events import Event, hash_line, normalize_line
+from .events import Event, hash_line, normalize_line, normalize_text
 
 
 def to_relpath(raw: str, repo_name: str) -> str | None:
@@ -110,16 +110,24 @@ def replay(events: list[Event], repo_name: str) -> ReplayResult:
                 result.warnings.append(
                     f"edit to never-written file skipped: {rel}")
                 continue
-            if ev.old not in current:
-                result.warnings.append(
-                    f"edit old_text not found, skipped: {rel}")
-                continue
+            old, new = ev.old, ev.new or ""
+            if old not in current:
+                # Session-side CRLF: the edit payload carries \r\n while
+                # the replayed state (or vice versa) is LF.  Retry in
+                # the one normalized space; exact matching above keeps
+                # byte-faithful replay when it already works.
+                ncur, nold, nnew = (normalize_text(current),
+                                    normalize_text(old),
+                                    normalize_text(new))
+                if nold not in ncur:
+                    result.warnings.append(
+                        f"edit old_text not found, skipped: {rel}")
+                    continue
+                current, old, new = ncur, nold, nnew
             if ev.extra.get("replace_all"):
-                result.states[rel] = current.replace(ev.old,
-                                                     ev.new or "")
+                result.states[rel] = current.replace(old, new)
             else:
-                result.states[rel] = current.replace(ev.old,
-                                                     ev.new or "", 1)
+                result.states[rel] = current.replace(old, new, 1)
             result.ops[rel] = result.ops.get(rel, 0) + 1
 
     return result

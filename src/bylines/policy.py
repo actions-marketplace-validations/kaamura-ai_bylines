@@ -22,6 +22,13 @@ class Policy:
     revised_min_ops: int = 2
     unexplained: str = "fail"           # fail | warn
     declared: list[str] = field(default_factory=list)  # coverage manifest
+    # REVIEW-tier thresholds (round 4).  REVIEW flags named lines/files
+    # for a human instead of failing indistinguishable record shapes.
+    review_unknown_min_lines: int = 3
+    review_unknown_min_pct: float = 0.01
+    review_external_max: float = 0.10
+    review_unwritten_min: float = 0.20
+    review_revised_ratio_min: float = 0.50
 
     @classmethod
     def load(cls, path: str | Path | None) -> "Policy":
@@ -46,6 +53,17 @@ class Policy:
         revised = raw.get("revised", {})
         pol.revised_min_files = int(revised.get("min_files", pol.revised_min_files))
         pol.revised_min_ops = int(revised.get("min_ops", pol.revised_min_ops))
+        review = raw.get("review", {})
+        pol.review_unknown_min_lines = int(review.get(
+            "unknown_min_lines", pol.review_unknown_min_lines))
+        pol.review_unknown_min_pct = float(review.get(
+            "unknown_min_pct", pol.review_unknown_min_pct))
+        pol.review_external_max = float(review.get(
+            "external_max", pol.review_external_max))
+        pol.review_unwritten_min = float(review.get(
+            "unwritten_min", pol.review_unwritten_min))
+        pol.review_revised_ratio_min = float(review.get(
+            "revised_ratio_min", pol.review_revised_ratio_min))
         coverage = raw.get("coverage", {})
         pol.unexplained = str(coverage.get("unexplained", pol.unexplained))
         if coverage.get("declared"):
@@ -70,5 +88,12 @@ class Policy:
             "coverage": {
                 "unexplained": self.unexplained,
                 "declared": self.declared,
+            },
+            "review": {
+                "unknown_min_lines": self.review_unknown_min_lines,
+                "unknown_min_pct": self.review_unknown_min_pct,
+                "external_max": self.review_external_max,
+                "unwritten_min": self.review_unwritten_min,
+                "revised_ratio_min": self.review_revised_ratio_min,
             },
         }

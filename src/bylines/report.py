@@ -16,7 +16,8 @@ def badge_line(report: dict) -> str:
     revised = checks.get("revised", {}).get("files", [])
     if revised:
         parts.append(f"revised x{len(revised)}")
-    verdict = "verified" if report["verdict"] == "pass" else "FAILED"
+    verdict = {"pass": "verified", "review": "REVIEW"}.get(
+        report["verdict"], "FAILED")
     return f"bylines: {verdict} — " + ", ".join(parts)
 
 
@@ -39,6 +40,26 @@ def render_md(report: dict) -> str:
     lines.append(f"- Harness: {inp['harness']}"
                  + (f" (anchor: `{inp['anchor']}`)" if inp.get("anchor") else ""))
     lines.append("")
+    reasons = report.get("verdict_reasons") or []
+    if reasons:
+        lines.append("## Why this verdict")
+        lines.append("")
+        for reason in reasons[:3]:
+            lines.append(f"- **{reason['severity'].upper()}"
+                         f"[{reason['code']}]** {reason['message']}")
+            for item in reason.get("items", [])[:5]:
+                where = item.get("path") or ""
+                if item.get("line"):
+                    where += f":{item['line']}"
+                text = item.get("text") or ""
+                lines.append(f"  - `{where}`"
+                             + (f" {text}" if text else ""))
+            if reason.get("more"):
+                lines.append(f"  - ... and {reason['more']} more")
+        if len(reasons) > 3:
+            lines.append(f"- ... and {len(reasons) - 3} more reason(s) "
+                         "in report.json")
+        lines.append("")
     lines.append("## Checks")
     lines.append("")
     lines.append("| check | status | detail |")
@@ -59,6 +80,9 @@ def render_md(report: dict) -> str:
                       if chk.get("status") != "skipped" else "no window in policy")
         elif name == "revised":
             detail = f"{len(chk.get('files', []))} file(s) revised"
+            if chk.get("written_files"):
+                detail += (f" of {chk['written_files']} written "
+                           f"({chk.get('revised_ratio', 0) * 100:.0f}%)")
             if chk.get("final_newline_tolerated_files"):
                 detail += (f", final-newline difference tolerated in "
                            f"{len(chk['final_newline_tolerated_files'])} "

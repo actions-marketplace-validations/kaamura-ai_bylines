@@ -4,6 +4,30 @@ All notable changes to bylines are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/); versions are the PyPI /
 GitHub Release versions.
 
+## [1.3.0] - 2026-12-27
+
+### Added
+
+- Three-tier verdict: PASS / REVIEW / FAIL. REVIEW means "not proven
+  clean" and names the lines/files a human should look at, with reason
+  codes (`unknown-lines`, `external-heavy`, `unwritten-band`,
+  `revised-ratio`, `excluded-source-like`). Default exit codes stay
+  CI-safe (PASS 0, REVIEW 0, FAIL 1); `--strict` makes REVIEW exit 3.
+  REVIEW thresholds are policy-configurable under `[review]`.
+- Bench rounds 3–4: smarter forgery variants (cosmetic-edit thinning,
+  generated-path smuggling, large-share laundering, spread padding)
+  and honest variants (one-shot, session-side CRLF, external-heavy,
+  negation `.gitignore`), predictions fixed in public before each
+  round. Round 4 across 575 cases: honest FAIL 0/250, forgeries
+  125 FAIL / 146 REVIEW / 54 PASS, of which 50 are the principled
+  fabrication/timestamp remainder. See `bench/RESULTS-round4.md`.
+
+### Fixed
+
+- Session-side CRLF edit matching is normalized like repo-side lines.
+- `.gitignore` negation patterns are implemented; fail-closed now
+  applies per unsupported line instead of the whole file.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added

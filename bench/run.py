@@ -87,6 +87,7 @@ def run_case(case: dict, cases_dir: Path, cmd: list[str],
         repro = checks["reproduces"]
         row.update({
             "verdict": report["verdict"],
+            "verdict_reasons": report.get("verdict_reasons", []),
             "tool_version": report["version"],
             "authored_pct": repro["authored_pct"],
             "lines": repro["lines"],
@@ -124,7 +125,9 @@ def summarize(rows: list[dict]) -> dict:
         entry = {
             "n": len(group),
             "fail": fails,
+            "review": sum(1 for r in group if r["verdict"] == "review"),
             "pass": sum(1 for r in group if r["verdict"] == "pass"),
+            "reason_codes": {},
             "errors": sum(1 for r in group if r["verdict"] is None),
             "authored_pct_min": min(pcts) if pcts else None,
             "authored_pct_median": (round(statistics.median(pcts), 4)
@@ -133,6 +136,10 @@ def summarize(rows: list[dict]) -> dict:
             "failing_checks": {},
         }
         for r in group:
+            for reason in r.get("verdict_reasons", []):
+                code = reason.get("code")
+                entry["reason_codes"][code] = (
+                    entry["reason_codes"].get(code, 0) + 1)
             for name, status in r.get("check_statuses", {}).items():
                 if status == "fail":
                     entry["failing_checks"][name] = (

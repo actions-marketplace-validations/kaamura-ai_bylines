@@ -124,21 +124,29 @@ def cmd_verify(args: argparse.Namespace) -> int:
     policy = Policy.load(args.policy)
     result = replay(events, repo.name)
     repo_files = load_repo_files(repo)
-    checks, rows = run_checks(repo_files, result, events, policy)
+    checks, rows, verdict_info = run_checks(repo_files, result, events,
+                                            policy)
     if args.harness == "events":
         from .chain import check_anchors, check_chains
         checks["chain"] = check_chains(session_files)
         checks["anchor"] = check_anchors(session_files,
                                          args.anchor_file)
-
-    verdict = ("fail" if any(c.get("status") == "fail"
-                             for c in checks.values()) else "pass")
+        for name in ("chain", "anchor"):
+            if checks[name].get("status") == "fail":
+                verdict_info["reasons"].insert(0, {
+                    "code": name, "severity": "fail",
+                    "message": checks[name].get(
+                        "note", f"{name} check failed"),
+                    "count": 1, "items": [], "more": 0})
+                verdict_info["verdict"] = "fail"
+    verdict = verdict_info["verdict"]
     report = {
         "schema": 1,
         "tool": "bylines",
         "version": __version__,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "verdict": verdict,
+        "verdict_reasons": verdict_info["reasons"],
         "repo": {"path": str(repo), "name": repo.name,
                  "commit": _git_head(repo)},
         "inputs": {
@@ -164,7 +172,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
     print(badge_line(report))
     for name, chk in checks.items():
         print(f"  {name}: {chk.get('status')}")
-    return 0 if verdict == "pass" else 1
+    for reason in verdict_info["reasons"][:3]:
+        print(f"  {reason['severity'].upper()}[{reason['code']}]: "
+              f"{reason['message']}")
+    if verdict == "fail":
+        return 1
+    if verdict == "review" and getattr(args, "strict", False):
+        return 3
+    return 0
 
 
 def cmd_report(args: argparse.Namespace) -> int:
@@ -292,6 +307,9 @@ def main(argv: list[str] | None = None) -> int:
                    help="anchor record(s) to check bundles against "
                         "(events harness; default: <stem>.anchor.json "
                         "next to each bundle)")
+    v.add_argument("--strict", action="store_true",
+                   help="exit 3 on a REVIEW verdict (default: REVIEW "
+                        "exits 0 so existing CI does not break)")
     v.add_argument("--out", default=None, help="write report.json here")
     v.add_argument("--md", default=None, help="write report.md here")
     v.set_defaults(func=cmd_verify)
