@@ -12,6 +12,7 @@ from xml.sax.saxutils import escape
 
 # shields.io-style palette
 _PASS = "#4c1"
+_REVIEW = "#dfb317"
 _FAIL = "#e05d44"
 _LABEL_BG = "#555"
 _FONT = "Verdana,Geneva,DejaVu Sans,sans-serif"
@@ -43,13 +44,15 @@ def badge_texts(report: dict) -> tuple[str, str, bool]:
     repro = report.get("checks", {}).get("reproduces", {})
     authored = repro.get("authored_pct", 0.0)
     passed = report.get("verdict") == "pass"
-    verdict = "verified" if passed else "failed"
+    verdict = {"pass": "verified", "review": "review"}.get(
+        report.get("verdict"), "failed")
     return "bylines", f"{verdict} · authored {authored * 100:.1f}%", passed
 
 
 def render_badge_svg(report: dict) -> str:
     label, value, passed = badge_texts(report)
-    color = _PASS if passed else _FAIL
+    color = {"pass": _PASS, "review": _REVIEW}.get(
+        report.get("verdict"), _FAIL)
     lw = _text_width(label) + 12
     vw = _text_width(value) + 12
     total = lw + vw

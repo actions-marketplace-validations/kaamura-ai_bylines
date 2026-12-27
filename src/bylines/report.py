@@ -16,7 +16,8 @@ def badge_line(report: dict) -> str:
     revised = checks.get("revised", {}).get("files", [])
     if revised:
         parts.append(f"revised x{len(revised)}")
-    verdict = "verified" if report["verdict"] == "pass" else "FAILED"
+    verdict = {"pass": "verified", "review": "REVIEW"}.get(
+        report["verdict"], "FAILED")
     return f"bylines: {verdict} — " + ", ".join(parts)
 
 
@@ -39,6 +40,26 @@ def render_md(report: dict) -> str:
     lines.append(f"- Harness: {inp['harness']}"
                  + (f" (anchor: `{inp['anchor']}`)" if inp.get("anchor") else ""))
     lines.append("")
+    reasons = report.get("verdict_reasons") or []
+    if reasons:
+        lines.append("## Why this verdict")
+        lines.append("")
+        for reason in reasons[:3]:
+            lines.append(f"- **{reason['severity'].upper()}"
+                         f"[{reason['code']}]** {reason['message']}")
+            for item in reason.get("items", [])[:5]:
+                where = item.get("path") or ""
+                if item.get("line"):
+                    where += f":{item['line']}"
+                text = item.get("text") or ""
+                lines.append(f"  - `{where}`"
+                             + (f" {text}" if text else ""))
+            if reason.get("more"):
+                lines.append(f"  - ... and {reason['more']} more")
+        if len(reasons) > 3:
+            lines.append(f"- ... and {len(reasons) - 3} more reason(s) "
+                         "in report.json")
+        lines.append("")
     lines.append("## Checks")
     lines.append("")
     lines.append("| check | status | detail |")
@@ -50,14 +71,31 @@ def render_md(report: dict) -> str:
                       f"(min {_pct(chk.get('authored_min', 0))}), "
                       f"unwritten {_pct(chk.get('unwritten_pct', 0))} "
                       f"(max {_pct(chk.get('unwritten_max', 0))})")
+            if chk.get("crlf_normalized_lines"):
+                detail += (f", {chk['crlf_normalized_lines']} CRLF line(s) "
+                           "normalized")
         elif name == "in_window":
             detail = (f"{chk.get('violations', 0)} violation(s) / "
                       f"{chk.get('events', 0)} events"
                       if chk.get("status") != "skipped" else "no window in policy")
         elif name == "revised":
             detail = f"{len(chk.get('files', []))} file(s) revised"
+            if chk.get("written_files"):
+                detail += (f" of {chk['written_files']} written "
+                           f"({chk.get('revised_ratio', 0) * 100:.0f}%)")
+            if chk.get("final_newline_tolerated_files"):
+                detail += (f", final-newline difference tolerated in "
+                           f"{len(chk['final_newline_tolerated_files'])} "
+                           "file(s)")
         elif name == "coverage":
             detail = f"{len(chk.get('unexplained', []))} unexplained file(s)"
+            if chk.get("excluded_by_ignore"):
+                detail += (f", {len(chk['excluded_by_ignore'])} excluded "
+                           "by .gitignore (named in report.json)")
+            if chk.get("gitignore_unsupported"):
+                detail += (f", {len(chk['gitignore_unsupported'])} "
+                           "unsupported .gitignore line(s) (excluded "
+                           "nothing)")
         elif name == "chain":
             detail = chk.get("note", "")
         lines.append(f"| {name} | {chk.get('status')} | {detail} |")

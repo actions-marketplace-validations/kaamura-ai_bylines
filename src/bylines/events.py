@@ -19,6 +19,24 @@ def hash_line(line: str) -> str:
     return hashlib.sha256(line.encode("utf-8")).hexdigest()
 
 
+def normalize_line(line: str) -> str:
+    """The one line normalization: strip a single trailing CR.
+
+    A CRLF checkout splits into lines ending in ``\\r`` while the session
+    transcript holds the same lines without it.  Every comparison in
+    bylines -- line classification, replay-state comparison, the
+    ``revised`` check, redacted line hashes -- goes through this
+    function so all checks agree on what "the same line" means.  Only
+    one trailing CR is stripped; no other whitespace is touched.
+    """
+    return line[:-1] if line.endswith("\r") else line
+
+
+def normalize_text(text: str) -> str:
+    """normalize_line applied to every line of a text."""
+    return "\n".join(normalize_line(ln) for ln in text.split("\n"))
+
+
 def parse_ts(value: str) -> datetime:
     """Parse an ISO-8601 timestamp, tolerating nanosecond fractions."""
     text = value.strip()

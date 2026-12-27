@@ -4,17 +4,61 @@ All notable changes to bylines are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/); versions are the PyPI /
 GitHub Release versions.
 
-## [Unreleased]
+## [1.3.0] - 2026-12-27
 
 ### Added
 
+- Three-tier verdict: PASS / REVIEW / FAIL. REVIEW means "not proven
+  clean" and names the lines/files a human should look at, with reason
+  codes (`unknown-lines`, `external-heavy`, `unwritten-band`,
+  `revised-ratio`, `excluded-source-like`). Default exit codes stay
+  CI-safe (PASS 0, REVIEW 0, FAIL 1); `--strict` makes REVIEW exit 3.
+  REVIEW thresholds are policy-configurable under `[review]`.
+- Bench rounds 3–4: smarter forgery variants (cosmetic-edit thinning,
+  generated-path smuggling, large-share laundering, spread padding)
+  and honest variants (one-shot, session-side CRLF, external-heavy,
+  negation `.gitignore`), predictions fixed in public before each
+  round. Round 4 across 575 cases: honest FAIL 0/250, forgeries
+  125 FAIL / 146 REVIEW / 54 PASS, of which 50 are the principled
+  fabrication/timestamp remainder. See `bench/RESULTS-round4.md`.
+
+### Fixed
+
+- Session-side CRLF edit matching is normalized like repo-side lines.
+- `.gitignore` negation patterns are implemented; fail-closed now
+  applies per unsupported line instead of the whole file.
+
+## [1.2.0] - 2026-12-27
+
+### Added
+
+- `bench/`: a 300-submission forgery benchmark with predictions fixed
+  in public before each run. Round 1: 100/200 forgeries caught,
+  38/50 noisy honest submissions false-failed. Round 2, after the
+  fixes below: capture unchanged at 100/200 attack by attack, noisy
+  honest false FAILs 0/50, and a new ignore-hiding attack caught
+  25/25. See `bench/RESULTS.md` and `bench/RESULTS-round2.md`.
 - `docs/gallery.md`: receipt gallery from third-party public
   repositories that commit their own agent transcripts, verified as a
   reviewer would, FAILs included.
 
+### Fixed
+
+- CRLF line endings (Windows checkouts) no longer collapse authored
+  classification: one normalization function strips a trailing `\r`
+  across classification, replay and the `revised` check, and the
+  report counts normalized lines.
+- Generated files covered by `.gitignore` no longer fail coverage
+  when session-written/generated or matching known generated
+  patterns; excluded files are named in the report. Unsupported
+  `.gitignore` syntax fails closed and excludes nothing.
+- A missing final newline no longer fails the `revised` byte-exact
+  comparison; the tolerance covers the final newline only and is
+  counted in the report.
+
 ### Changed
 
-- GitHub Action: default `version` input bumped to 1.1.0; README
+- GitHub Action: default `version` input bumped to 1.2.0; README
   Action section now leads with a complete minimal workflow and links
   the `examples/pr-comment/` fixture and the PR #1 dogfood comment.
 
